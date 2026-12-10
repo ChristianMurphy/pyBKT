@@ -1015,6 +1015,240 @@ ROUND_EIGHT = {
 }
 
 
+# Round nine: back to the first sketch (small blue dots resolving into a gold
+# core), with the braille for bkt worked into the core.
+
+
+def core_points(cols=14, rows=13, pitch=12, radius=82):
+    """Lattice points of the disc: x, y, distance from center, raised or not.
+
+    The three braille cells sit on neighboring lattice points in the middle,
+    with one empty column between cells.
+    """
+    c0, r0 = cols // 2 - 4, rows // 2 - 1
+    raised = set()
+    for i, letter in enumerate("bkt"):
+        for n in BRAILLE[letter]:
+            n = int(n) - 1
+            raised.add((r0 + n % 3, c0 + i * 3 + n // 3))
+    for row in range(rows):
+        for col in range(cols):
+            x = 100 + (col - (cols - 1) / 2) * pitch
+            y = 100 + (row - (rows - 1) / 2) * pitch
+            d = math.hypot(x - 100, y - 100)
+            if d <= radius:
+                yield x, y, d, (row, col) in raised
+
+
+def circle(x, y, r, fill):
+    return f'<circle cx="{x:g}" cy="{y:g}" r="{r:.1f}" fill="{fill}"/>'
+
+
+def graded(d, core=50, top=5.4):
+    return min(top, 2.2 + (core - d) / 7)
+
+
+def core_ink(theme="light"):
+    # The original gold core, with the raised dots printed in blue on it.
+    out = []
+    for x, y, d, up in core_points():
+        if up:
+            out.append(circle(x, y, 5.4, INK[theme]))
+        elif d < 50:
+            out.append(circle(x, y, graded(d), GOLD))
+        else:
+            out.append(circle(x, y, 1.8, INK[theme]))
+    return "\n".join(out)
+
+
+def core_gaps(theme="light"):
+    # The original gold core, with the raised dots left out as holes.
+    out = []
+    for x, y, d, up in core_points():
+        if up:
+            continue
+        out.append(
+            circle(x, y, graded(d), GOLD) if d < 50 else circle(x, y, 1.8, INK[theme])
+        )
+    return "\n".join(out)
+
+
+def core_swell(theme="light"):
+    # The whole core is gold; raised dots are large and the rest stay small,
+    # so the letters are what makes the core swell.
+    out = []
+    for x, y, d, up in core_points():
+        if up:
+            out.append(circle(x, y, 5.6, GOLD))
+        elif d < 50:
+            out.append(circle(x, y, 2.4, GOLD))
+        else:
+            out.append(circle(x, y, 1.8, INK[theme]))
+    return "\n".join(out)
+
+
+def core_gradient(theme="light"):
+    # The blue dots carry the halftone gradient; only the raised dots are gold.
+    out = []
+    for x, y, d, up in core_points():
+        if up:
+            out.append(circle(x, y, 5.6, GOLD))
+        else:
+            out.append(circle(x, y, max(1.4, 4.2 - d / 22), INK[theme]))
+    return "\n".join(out)
+
+
+def core_coarse(theme="light"):
+    # The swell version on a coarser grid, for small sizes.
+    out = []
+    for x, y, d, up in core_points(10, 9, 17, 84):
+        if up:
+            out.append(circle(x, y, 7.8, GOLD))
+        elif d < 62:
+            out.append(circle(x, y, 3.4, GOLD))
+        else:
+            out.append(circle(x, y, 2.6, INK[theme]))
+    return "\n".join(out)
+
+
+ROUND_NINE = {
+    "core-ink": (
+        "C1 · Blue on the core",
+        "The original gold core, raised dots printed on it in blue.",
+        core_ink,
+    ),
+    "core-gaps": (
+        "C2 · Holes in the core",
+        "The original gold core, raised dots left out as holes.",
+        core_gaps,
+    ),
+    "core-swell": (
+        "C3 · Swell",
+        "All-gold core: raised dots large, the rest small.",
+        core_swell,
+    ),
+    "core-gradient": (
+        "C4 · Blue gradient",
+        "Blue dots grow toward the center; only raised dots are gold.",
+        core_gradient,
+    ),
+    "core-coarse": (
+        "C5 · Coarse swell",
+        "C3 on a coarser grid, for small sizes.",
+        core_coarse,
+    ),
+}
+
+
+# Round ten: a stair pattern inside the first sketch's halftone. Dot size is
+# still a gradient, but the gradient either follows a step or moves in steps.
+
+
+def fine_lattice():
+    return disc_lattice(13, 13, 82)
+
+
+def small(x, y, theme):
+    return circle(x, y, 1.9, INK[theme])
+
+
+def step_gradient(theme="light"):
+    # One step. Dots under it are gold and grow with depth below the line.
+    out = []
+    for _, _, x, y in fine_lattice():
+        depth = y - (126 if x < 96 else 74)
+        out.append(
+            circle(x, y, min(6.2, 2.8 + depth / 11), GOLD) if depth >= 0 else small(x, y, theme)
+        )
+    return "\n".join(out)
+
+
+def stairs_gradient(theme="light"):
+    # A staircase of four treads, gold below it and growing with depth.
+    out = []
+    for _, col, x, y in fine_lattice():
+        depth = y - (152 - 26 * min(3, col // 3))
+        out.append(
+            circle(x, y, min(6.2, 2.8 + depth / 11), GOLD) if depth >= 0 else small(x, y, theme)
+        )
+    return "\n".join(out)
+
+
+def banded(theme="light"):
+    # The gradient itself is the staircase: dot size goes up in four bands.
+    sizes = (None, 3.0, 4.5, 6.0)
+    out = []
+    for _, col, x, y in fine_lattice():
+        size = sizes[min(3, col // 3)]
+        out.append(circle(x, y, size, GOLD) if size else small(x, y, theme))
+    return "\n".join(out)
+
+
+def terraces(theme="light"):
+    # The first sketch's core, but stepped: three flat terraces, no slope.
+    out = []
+    for _, _, x, y in fine_lattice():
+        d = math.hypot(x - 100, y - 100)
+        size = 6.0 if d < 20 else 4.5 if d < 40 else 3.0 if d < 58 else None
+        out.append(circle(x, y, size, GOLD) if size else small(x, y, theme))
+    return "\n".join(out)
+
+
+def diagonal_front(theme="light"):
+    # Each row jumps to gold one column earlier than the row above, then
+    # keeps growing: a staircase edge with a gradient behind it.
+    out = []
+    for row, col, x, y in fine_lattice():
+        since = col - (11 - row)
+        out.append(
+            circle(x, y, min(6.2, 2.8 + since * 0.45), GOLD) if since >= 0 else small(x, y, theme)
+        )
+    return "\n".join(out)
+
+
+def step_two_level(theme="light"):
+    # One step, no gradient: small blue above the line, large gold below.
+    out = []
+    for _, _, x, y in fine_lattice():
+        under = y >= (126 if x < 96 else 74)
+        out.append(circle(x, y, 5.6, GOLD) if under else small(x, y, theme))
+    return "\n".join(out)
+
+
+ROUND_TEN = {
+    "step-gradient": (
+        "G1 · Step gradient",
+        "One step; gold dots grow with depth below it.",
+        step_gradient,
+    ),
+    "step-two-level": (
+        "G2 · Step, two levels",
+        "The same step with no gradient: small blue or large gold.",
+        step_two_level,
+    ),
+    "stairs-gradient": (
+        "G3 · Stairs gradient",
+        "Four treads; gold dots grow with depth below them.",
+        stairs_gradient,
+    ),
+    "banded": (
+        "G4 · Banded",
+        "The gradient is the staircase: size goes up in four bands.",
+        banded,
+    ),
+    "terraces": (
+        "G5 · Terraces",
+        "The first sketch's core as three flat terraces.",
+        terraces,
+    ),
+    "diagonal-front": (
+        "G6 · Diagonal front",
+        "Each row turns gold a column earlier, then keeps growing.",
+        diagonal_front,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -1091,7 +1325,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT, **ROUND_NINE, **ROUND_TEN}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -1176,6 +1410,26 @@ def main():
                 "R4 had three kinds of dot: field, flat and raised. Here a dot is",
                 "raised or it is not, and flat positions join the field. The cells",
                 "also sit further apart so b, k and t read as three letters.",
+            ],
+        ),
+        "sheet-9.svg": sheet(
+            first,
+            ROUND_NINE,
+            "Round nine: the original halftone, with braille",
+            [
+                "Small blue dots resolving into a gold core, as in the first",
+                "sketch. The braille cells for b, k and t sit in the middle of",
+                "the core, on the same grid as every other dot.",
+            ],
+        ),
+        "sheet-10.svg": sheet(
+            first,
+            ROUND_TEN,
+            "Round ten: stairs in the halftone",
+            [
+                "The first sketch's grid and dot sizes, with a stair pattern in",
+                "place of the round core. Either the gold follows a step and",
+                "grades behind it, or the gradient itself moves in steps.",
             ],
         ),
     }
