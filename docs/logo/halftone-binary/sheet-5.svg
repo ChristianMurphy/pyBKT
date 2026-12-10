@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1280" viewBox="0 0 1580 1280">
+<rect width="1580" height="1280" fill="#EEF1F5"/>
+<text x="550" y="190" font-family="Inter, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#002676">Round five: belief and state, all jumps</text>
+<text x="550" y="236" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#5B6472">The hidden state jumps once. Belief has no smooth curve either:</text>
+<text x="550" y="264" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#5B6472">it jumps after every answer, up when correct and down when</text>
+<text x="550" y="292" font-family="Inter, Helvetica, Arial, sans-serif" font-size="19" fill="#5B6472">wrong. The levels come from real BKT updates for eight answers.</text>
+<rect x="50" y="50" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="50" y="50" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="260" y="50" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="260" y="50" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="50" y="266.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="50" y="266.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="110" y="274.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="110" y="274.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="154" y="282.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="154" y="282.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="202" y="266.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="202" y="266.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="262" y="274.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="262" y="274.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="306" y="282.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="306" y="282.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 149.4 L28 149.2 L32 148.9 L36 148.6 L40 148.2 L44 147.7 L48 147.0 L52 146.1 L56 144.9 L60 143.5 L64 141.7 L68 139.4 L72 136.6 L76 133.2 L80 129.1 L84 124.4 L88 119.0 L92 113.0 L96 106.6 L100 100.0 L104 93.4 L108 87.0 L112 81.0 L116 75.6 L120 70.9 L124 66.8 L128 63.4 L132 60.6 L136 58.3 L140 56.5 L144 55.1 L148 53.9 L152 53.0 L156 52.3 L160 51.8 L164 51.4 L168 51.1 L172 50.8 L176 50.6" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="50" y="358" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">S3 · Belief and state</text>
+<text x="50" y="386" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Gold is the hidden step; the curve is the model's belief.</text>
+<rect x="50" y="450" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="50" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#002676" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="260" y="450" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="260" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="50" y="666.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="50" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#002676" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="110" y="674.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="110" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#002676" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="154" y="682.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="154" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#002676" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="202" y="666.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="202" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="262" y="674.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="262" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="306" y="682.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="306" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 147.0 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176" fill="none" stroke="#F6F2E9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="50" y="758" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B1 · Belief stairs</text>
+<text x="50" y="786" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Belief as its own staircase: one small jump per answer.</text>
+<rect x="550" y="450" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="550" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="760" y="450" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="760" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="550" y="666.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="550" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="610" y="674.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="610" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="654" y="682.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="654" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#002676" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="702" y="666.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="702" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="762" y="674.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="762" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="806" y="682.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="806" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M27.5 147.0 H39.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46.5 93.5 H58.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M65.5 131.0 H77.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M84.5 143.6 H96.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M103.5 89.9 H115.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M122.5 59.4 H134.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M141.5 89.5 H153.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5 59.3 H172.5" fill="none" stroke="#F6F2E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="550" y="758" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B2 · Belief treads</text>
+<text x="550" y="786" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Only the levels, no risers: eight short treads.</text>
+<rect x="1050" y="450" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="1050" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#002676"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#002676"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#002676"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#002676"/></svg>
+<rect x="1260" y="450" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="1260" y="450" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#F6F2E9"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#F6F2E9"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#F6F2E9"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#F6F2E9"/></svg>
+<rect x="1050" y="666.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="1050" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#002676"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#002676"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#002676"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#002676"/></svg>
+<rect x="1110" y="674.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="1110" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#002676"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#002676"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#002676"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#002676"/></svg>
+<rect x="1154" y="682.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="1154" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#002676"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#002676"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#002676"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#002676" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#002676"/></svg>
+<rect x="1202" y="666.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="1202" y="666.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#F6F2E9"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#F6F2E9"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#F6F2E9"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#F6F2E9"/></svg>
+<rect x="1262" y="674.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="1262" y="674.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#F6F2E9"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#F6F2E9"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#F6F2E9"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#F6F2E9"/></svg>
+<rect x="1306" y="682.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="1306" y="682.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.5" cy="147" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="52.5" cy="93.5" r="7" fill="#F6F2E9"/>
+<circle cx="71.5" cy="131" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="90.5" cy="143.6" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="109.5" cy="89.9" r="7" fill="#F6F2E9"/>
+<circle cx="128.5" cy="59.4" r="7" fill="#F6F2E9"/>
+<circle cx="147.5" cy="89.5" r="5.4" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="166.5" cy="59.3" r="7" fill="#F6F2E9"/></svg>
+<text x="1050" y="758" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B3 · Belief answers</text>
+<text x="1050" y="786" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">A dot per answer: hollow if wrong, solid if correct.</text>
+<rect x="50" y="850" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="50" y="850" width="200" height="200" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#002676"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#002676"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#002676"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#002676"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#002676"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#002676"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#002676"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#002676"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="260" y="850" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="260" y="850" width="200" height="200" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#F6F2E9"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#F6F2E9"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#F6F2E9"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#F6F2E9"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#F6F2E9"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#F6F2E9"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#F6F2E9"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#F6F2E9"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="50" y="1066.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="50" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#002676"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#002676"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#002676"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#002676"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#002676"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#002676"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#002676"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#002676"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="110" y="1074.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="110" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#002676"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#002676"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#002676"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#002676"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#002676"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#002676"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#002676"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#002676"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="154" y="1082.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="154" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#002676"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#002676"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#002676"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#002676"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#002676"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#002676"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#002676"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#002676"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="202" y="1066.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="202" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#F6F2E9"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#F6F2E9"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#F6F2E9"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#F6F2E9"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#F6F2E9"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#F6F2E9"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#F6F2E9"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#F6F2E9"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="262" y="1074.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="262" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#F6F2E9"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#F6F2E9"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#F6F2E9"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#F6F2E9"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#F6F2E9"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#F6F2E9"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#F6F2E9"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#F6F2E9"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="306" y="1082.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="306" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><rect x="27" y="147.0" width="13" height="11.0" rx="2" fill="#F6F2E9"/>
+<rect x="46" y="93.5" width="13" height="64.5" rx="2" fill="#F6F2E9"/>
+<rect x="65" y="131.0" width="13" height="27.0" rx="2" fill="#F6F2E9"/>
+<rect x="84" y="143.6" width="13" height="14.4" rx="2" fill="#F6F2E9"/>
+<rect x="103" y="89.9" width="13" height="68.1" rx="2" fill="#F6F2E9"/>
+<rect x="122" y="59.4" width="13" height="98.6" rx="2" fill="#F6F2E9"/>
+<rect x="141" y="89.5" width="13" height="68.5" rx="2" fill="#F6F2E9"/>
+<rect x="160" y="59.3" width="13" height="98.7" rx="2" fill="#F6F2E9"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="50" y="1158" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B4 · Belief bars</text>
+<text x="50" y="1186" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Belief as a column per answer, the jump drawn across.</text>
+<rect x="550" y="850" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="550" y="850" width="200" height="200" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#002676" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="760" y="850" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="760" y="850" width="200" height="200" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#F6F2E9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="550" y="1066.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="550" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#002676" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="610" y="1074.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="610" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#002676" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="654" y="1082.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="654" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#002676" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="702" y="1066.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="702" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#F6F2E9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="762" y="1074.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="762" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#F6F2E9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="806" y="1082.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="806" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 158 V147.0 H43 V93.5 H62 V131.0 H81 V143.6 H100 V89.9 H119 V59.4 H138 V89.5 H157 V59.3 H176 V158 Z" fill="#FDB515"/>
+<path d="M24 150 H100 V50 H176" fill="none" stroke="#F6F2E9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="550" y="1158" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B5 · Belief area</text>
+<text x="550" y="1186" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Roles swapped: belief is the gold area, the jump is the line.</text>
+<rect x="1050" y="850" width="200" height="200" rx="6" fill="#FFFFFF"/>
+<svg x="1050" y="850" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#002676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1260" y="850" width="200" height="200" rx="6" fill="#002676"/>
+<svg x="1260" y="850" width="200" height="200" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#F6F2E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1050" y="1066.0" width="48" height="48" rx="3" fill="#FFFFFF"/>
+<svg x="1050" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#002676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1110" y="1074.0" width="32" height="32" rx="3" fill="#FFFFFF"/>
+<svg x="1110" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#002676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1154" y="1082.0" width="16" height="16" rx="3" fill="#FFFFFF"/>
+<svg x="1154" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#002676" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1202" y="1066.0" width="48" height="48" rx="3" fill="#002676"/>
+<svg x="1202" y="1066.0" width="48" height="48" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#F6F2E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1262" y="1074.0" width="32" height="32" rx="3" fill="#002676"/>
+<svg x="1262" y="1074.0" width="32" height="32" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#F6F2E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<rect x="1306" y="1082.0" width="16" height="16" rx="3" fill="#002676"/>
+<svg x="1306" y="1082.0" width="16" height="16" viewBox="0 0 200 200"><path d="M24 150 H100 V50 H176" fill="none" stroke="#FDB515" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M24 132 H74 V96 H126 V66 H176" fill="none" stroke="#F6F2E9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<text x="1050" y="1158" font-family="Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#002676">B6 · Three levels</text>
+<text x="1050" y="1186" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15.5" fill="#5B6472">Cut down to three belief levels to survive small sizes.</text>
+</svg>

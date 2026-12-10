@@ -547,6 +547,126 @@ ROUND_FOUR = {
 }
 
 
+# Round five: belief and state, with no smooth curve. The hidden state makes
+# one jump. The model's belief also moves only in jumps, one per answer: up
+# after a correct answer, down after a wrong one.
+ANSWERS = [0, 1, 0, 0, 1, 1, 0, 1]  # the skill is learned after the fourth
+PRIOR, LEARN, GUESS, SLIP = 0.2, 0.2, 0.2, 0.1
+
+
+def beliefs():
+    """P(learned) after each answer, from the standard BKT update."""
+    p, out = PRIOR, []
+    for correct in ANSWERS:
+        if correct:
+            p = p * (1 - SLIP) / (p * (1 - SLIP) + (1 - p) * GUESS)
+        else:
+            p = p * SLIP / (p * SLIP + (1 - p) * (1 - GUESS))
+        out.append(p)
+        p = p + (1 - p) * LEARN
+    return out
+
+
+LEFT, WIDTH, LOW, HIGH = 24, 19, 150, 50  # plot box inside the 200x200 mark
+STATE = f"M{LEFT} {LOW} H100 V{HIGH} H{LEFT + 8 * WIDTH}"
+
+
+def level(p):
+    return round(LOW - (LOW - HIGH) * p, 1)
+
+
+def belief_stairs(theme="light", width=5):
+    # Belief as a thin staircase of its own, drawn over the gold jump.
+    d = f"M{LEFT} {level(beliefs()[0])}"
+    for i, p in enumerate(beliefs()):
+        d += f" V{level(p)} H{LEFT + (i + 1) * WIDTH}"
+    return "\n".join([line(STATE, theme, 15, GOLD), line(d, theme, width)])
+
+
+def belief_treads(theme="light"):
+    # Only the flat parts: eight short levels, one per answer, no risers.
+    out = [line(STATE, theme, 15, GOLD)]
+    for i, p in enumerate(beliefs()):
+        x = LEFT + i * WIDTH
+        out.append(line(f"M{x + 3.5} {level(p)} H{x + WIDTH - 3.5}", theme, 6))
+    return "\n".join(out)
+
+
+def belief_answers(theme="light"):
+    # One dot per answer at the belief it leaves behind: hollow for a wrong
+    # answer, solid for a correct one.
+    out = [line(STATE, theme, 13, GOLD)]
+    for i, (p, correct) in enumerate(zip(beliefs(), ANSWERS)):
+        x, y = LEFT + (i + 0.5) * WIDTH, level(p)
+        if correct:
+            out.append(f'<circle cx="{x}" cy="{y}" r="7" fill="{INK[theme]}"/>')
+        else:
+            out.append(dot(x, y, 7, False, theme, stroke=3.2))
+    return "\n".join(out)
+
+
+def belief_bars(theme="light"):
+    # Belief as a column per answer, with the gold jump drawn across them.
+    out = []
+    for i, p in enumerate(beliefs()):
+        x = LEFT + i * WIDTH
+        out.append(
+            f'<rect x="{x + 3}" y="{level(p)}" width="{WIDTH - 6}" '
+            f'height="{LOW + 8 - level(p):.1f}" rx="2" fill="{INK[theme]}"/>'
+        )
+    out.append(line(STATE, theme, 11, GOLD))
+    return "\n".join(out)
+
+
+def belief_area(theme="light"):
+    # The roles swapped: belief is the gold area, the hidden jump is the line.
+    d = f"M{LEFT} {LOW + 8}"
+    for i, p in enumerate(beliefs()):
+        d += f" V{level(p)} H{LEFT + (i + 1) * WIDTH}"
+    d += f" V{LOW + 8} Z"
+    return "\n".join([f'<path d="{d}" fill="{GOLD}"/>', line(STATE, theme, 9)])
+
+
+def belief_three(theme="light"):
+    # Cut down to three belief levels so it still reads when small.
+    d = f"M{LEFT} 132 H74 V96 H126 V66 H{LEFT + 8 * WIDTH}"
+    return "\n".join([line(STATE, theme, 18, GOLD), line(d, theme, 8)])
+
+
+ROUND_FIVE = {
+    "belief-stairs": (
+        "B1 · Belief stairs",
+        "Belief as its own staircase: one small jump per answer.",
+        belief_stairs,
+    ),
+    "belief-treads": (
+        "B2 · Belief treads",
+        "Only the levels, no risers: eight short treads.",
+        belief_treads,
+    ),
+    "belief-answers": (
+        "B3 · Belief answers",
+        "A dot per answer: hollow if wrong, solid if correct.",
+        belief_answers,
+    ),
+    "belief-bars": (
+        "B4 · Belief bars",
+        "Belief as a column per answer, the jump drawn across.",
+        belief_bars,
+    ),
+    "belief-area": (
+        "B5 · Belief area",
+        "Roles swapped: belief is the gold area, the jump is the line.",
+        belief_area,
+    ),
+    "belief-three": (
+        "B6 · Three levels",
+        "Cut down to three belief levels to survive small sizes.",
+        belief_three,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -623,7 +743,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -668,6 +788,16 @@ def main():
                 "No field of dots here, so nothing suggests many skills. Each",
                 "mark is one hidden state that jumps once, from unlearned",
                 "(hollow or low) to learned (filled or high).",
+            ],
+        ),
+        "sheet-5.svg": sheet(
+            ("belief-and-state", ROUND_FOUR["belief-and-state"]),
+            ROUND_FIVE,
+            "Round five: belief and state, all jumps",
+            [
+                "The hidden state jumps once. Belief has no smooth curve either:",
+                "it jumps after every answer, up when correct and down when",
+                "wrong. The levels come from real BKT updates for eight answers.",
             ],
         ),
     }
