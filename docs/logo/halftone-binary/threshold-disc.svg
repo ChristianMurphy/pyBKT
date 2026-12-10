@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<clipPath id="inside"><circle cx="100" cy="100" r="78"/></clipPath>
+<path d="M92 0 V118 H60 V200 H200 V0 Z" fill="#FDB515" clip-path="url(#inside)"/>
+<circle cx="100" cy="100" r="73.5" fill="none" stroke="#002676" stroke-width="9"/>
+</svg>
