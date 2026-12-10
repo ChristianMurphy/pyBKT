@@ -914,6 +914,107 @@ ROUND_SEVEN = {
 }
 
 
+# Round eight: braille in a field, with only two kinds of dot. Every point of
+# the disc is either a raised braille dot or it is not; flat positions inside
+# a cell are no different from the rest of the field.
+
+
+def field_points():
+    """Lattice points of the disc, flagged where bkt has a raised dot."""
+    raised = set()
+    for i, letter in enumerate("bkt"):
+        for n in BRAILLE[letter]:
+            n = int(n) - 1
+            raised.add((22 + i * 65 + (n // 3) * 26, 74 + (n % 3) * 26))
+    for i in range(-1, 14):
+        for j in range(-6, 9):
+            x, y = 22 + 13 * i, 74 + 13 * j
+            if math.hypot(x - 100, y - 100) <= 88:
+                yield x, y, (x, y) in raised
+
+
+def two_kinds(theme, flat, raised):
+    return "\n".join(
+        (raised if up else flat)(x, y, theme) for x, y, up in field_points()
+    )
+
+
+def disc(r, color=None):
+    return lambda x, y, theme: (
+        f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color or INK[theme]}"/>'
+    )
+
+
+def ring(r, stroke):
+    return lambda x, y, theme: dot(x, y, r, False, theme, stroke=stroke)
+
+
+def field_size_and_color(theme="light"):
+    # Small blue or large gold, like the first sketch.
+    return two_kinds(theme, disc(1.6), disc(8.5, GOLD))
+
+
+def field_color_only(theme="light"):
+    # Every dot the same size; only the color changes.
+    return two_kinds(theme, disc(4.6), disc(4.6, GOLD))
+
+
+def field_size_only(theme="light"):
+    # One color; only the size changes.
+    return two_kinds(theme, disc(1.6), disc(8.5))
+
+
+def field_hollow_filled(theme="light"):
+    # Hollow or filled, the binary halftone's language.
+    return two_kinds(theme, ring(4.4, 1.5), disc(7, GOLD))
+
+
+def field_hollow_filled_mono(theme="light"):
+    # Hollow or filled in one color and one size.
+    return two_kinds(theme, ring(4.8, 1.5), disc(4.8))
+
+
+def field_plate(theme="light"):
+    # A solid gold disc with the raised dots set into it.
+    out = [f'<circle cx="100" cy="100" r="96" fill="{GOLD}"/>']
+    out += [disc(9.5, BLUE)(x, y, theme) for x, y, up in field_points() if up]
+    return "\n".join(out)
+
+
+ROUND_EIGHT = {
+    "field-size-and-color": (
+        "F1 · Size and color",
+        "Small blue or large gold, like the first sketch.",
+        field_size_and_color,
+    ),
+    "field-color-only": (
+        "F2 · Color only",
+        "Every dot the same size; raised dots are gold.",
+        field_color_only,
+    ),
+    "field-size-only": (
+        "F3 · Size only",
+        "One color; raised dots are larger.",
+        field_size_only,
+    ),
+    "field-hollow-filled": (
+        "F4 · Hollow or filled",
+        "Hollow field, filled gold raised dots.",
+        field_hollow_filled,
+    ),
+    "field-hollow-filled-mono": (
+        "F5 · Hollow or filled, one color",
+        "Same size and color; only the fill changes.",
+        field_hollow_filled_mono,
+    ),
+    "field-plate": (
+        "F6 · Plate",
+        "The field as one solid disc, raised dots set into it.",
+        field_plate,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -990,7 +1091,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -1065,6 +1166,16 @@ def main():
                 "b is dots 1 and 2, k is dots 1 and 3, t is dots 2, 3, 4 and 5.",
                 "Every position in a cell is raised or flat, so braille is",
                 "already a hollow-or-filled code, read by touch, not sight.",
+            ],
+        ),
+        "sheet-8.svg": sheet(
+            ("braille-field", ROUND_SEVEN["braille-field"]),
+            ROUND_EIGHT,
+            "Round eight: braille in a field, two kinds of dot",
+            [
+                "R4 had three kinds of dot: field, flat and raised. Here a dot is",
+                "raised or it is not, and flat positions join the field. The cells",
+                "also sit further apart so b, k and t read as three letters.",
             ],
         ),
     }
