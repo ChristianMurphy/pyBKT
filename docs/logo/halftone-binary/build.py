@@ -417,6 +417,136 @@ ROUND_THREE = {
 }
 
 
+# Round four: one skill, drawn as a step function. No field of dots, so the
+# mark is only about a single hidden state that jumps once.
+
+
+def line(d, theme, width=12, color=None):
+    return (
+        f'<path d="{d}" fill="none" stroke="{color or INK[theme]}" '
+        f'stroke-width="{width}" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+
+def jump(theme="light"):
+    # How a textbook draws a jump: the lower level ends in an open circle,
+    # the upper level starts with a closed one.
+    return "\n".join(
+        [
+            line("M26 136 H80", theme),
+            dot(100, 136, 15, False, theme, stroke=7),
+            dot(100, 64, 15, True, theme),
+            line("M120 64 H174", theme),
+        ]
+    )
+
+
+def step_line(theme="light"):
+    # The step as one stroke, starting hollow and ending filled.
+    return "\n".join(
+        [
+            line("M52 140 H100 V60 H148", theme),
+            dot(32, 140, 15, False, theme, stroke=7),
+            dot(168, 60, 15, True, theme),
+        ]
+    )
+
+
+def belief_and_state(theme="light"):
+    # The gold step is the hidden state. The thin curve is what the model
+    # believes from the answers, closing in on it.
+    pts = " L".join(
+        f"{x} {150 - 100 / (1 + math.exp(-(x - 100) / 15)):.1f}" for x in range(24, 177, 4)
+    )
+    return "\n".join(
+        [line("M24 150 H100 V50 H176", theme, 15, GOLD), line("M" + pts, theme, 6)]
+    )
+
+
+def step_block(theme="light"):
+    # A solid tile split by the step: unlearned above, learned below.
+    return "\n".join(
+        [
+            '<clipPath id="inside"><rect x="20" y="20" width="160" height="160" '
+            'rx="30"/></clipPath>',
+            f'<rect x="20" y="20" width="160" height="160" rx="30" fill="{INK[theme]}"/>',
+            f'<path d="M0 128 H96 V72 H200 V200 H0 Z" fill="{GOLD}" '
+            'clip-path="url(#inside)"/>',
+        ]
+    )
+
+
+def two_bars(theme="light"):
+    # Two levels as two bars: a short outlined one, then a tall filled one.
+    return "\n".join(
+        [
+            f'<rect x="38.5" y="112.5" width="47" height="55" rx="5" fill="none" '
+            f'stroke="{INK[theme]}" stroke-width="9"/>',
+            f'<rect x="110" y="32" width="56" height="140" rx="6" fill="{GOLD}"/>',
+        ]
+    )
+
+
+def zero_one(theme="light"):
+    # The two states as binary digits: a hollow 0, then a filled 1 that
+    # stands a step taller.
+    return "\n".join(
+        [
+            dot(68, 122, 40, False, theme, stroke=13),
+            f'<rect x="126" y="32" width="28" height="130" rx="5" fill="{GOLD}"/>',
+        ]
+    )
+
+
+def step_through_disc(theme="light"):
+    # The skill is the gold disc; its state is the step running through it.
+    return "\n".join(
+        [
+            f'<circle cx="100" cy="100" r="64" fill="{GOLD}"/>',
+            line("M18 128 H100 V72 H182", theme, 13),
+        ]
+    )
+
+
+ROUND_FOUR = {
+    "jump": (
+        "S1 · Jump",
+        "Textbook notation: open circle below, closed circle above.",
+        jump,
+    ),
+    "step-line": (
+        "S2 · Step line",
+        "The step as one stroke, starting hollow and ending filled.",
+        step_line,
+    ),
+    "belief-and-state": (
+        "S3 · Belief and state",
+        "Gold is the hidden step; the curve is the model's belief.",
+        belief_and_state,
+    ),
+    "step-block": (
+        "S4 · Step block",
+        "A solid tile split by the step.",
+        step_block,
+    ),
+    "two-bars": (
+        "S5 · Two bars",
+        "Two levels: a short outlined bar, then a tall filled one.",
+        two_bars,
+    ),
+    "zero-one": (
+        "S6 · Zero one",
+        "The two states as binary digits, the 1 a step taller.",
+        zero_one,
+    ),
+    "step-through-disc": (
+        "S7 · Step through disc",
+        "The skill is the disc; its state is the step through it.",
+        step_through_disc,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -493,7 +623,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -528,6 +658,16 @@ def main():
                 "The dots are sampled from Python's two-snakes logo. That logo is",
                 "a PSF trademark, so these are for discussion only: using one",
                 "would need the Python Software Foundation's permission.",
+            ],
+        ),
+        "sheet-4.svg": sheet(
+            ("stepped-disc", CONCEPTS["stepped-disc"]),
+            ROUND_FOUR,
+            "Round four: one skill as a step function",
+            [
+                "No field of dots here, so nothing suggests many skills. Each",
+                "mark is one hidden state that jumps once, from unlearned",
+                "(hollow or low) to learned (filled or high).",
             ],
         ),
     }

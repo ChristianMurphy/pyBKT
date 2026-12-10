@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<clipPath id="inside"><rect x="20" y="20" width="160" height="160" rx="30"/></clipPath>
+<rect x="20" y="20" width="160" height="160" rx="30" fill="#F6F2E9"/>
+<path d="M0 128 H96 V72 H200 V200 H0 Z" fill="#FDB515" clip-path="url(#inside)"/>
+</svg>
