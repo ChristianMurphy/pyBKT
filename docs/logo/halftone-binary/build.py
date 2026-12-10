@@ -667,6 +667,138 @@ ROUND_FIVE = {
 }
 
 
+# Round six: the halftone forming the letters BKT, alone and inside the
+# Python shape. The Python versions carry the same trademark caveat as
+# round three.
+TALL = {
+    "B": ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+    "K": ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    "T": ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+}
+SHORT = {
+    "B": ["110", "101", "110", "101", "110"],
+    "K": ["101", "101", "110", "101", "101"],
+    "T": ["111", "010", "010", "010", "010"],
+}
+
+
+def letter_cells(font, col0, row0):
+    """Map (row, col) on the 17x17 grid to the letter drawn there."""
+    cells, col = {}, col0
+    for name in "BKT":
+        for r, bits in enumerate(font[name]):
+            for c, bit in enumerate(bits):
+                if bit == "1":
+                    cells[(row0 + r, col + c)] = name
+        col += len(font[name][0]) + 1
+    return cells
+
+
+def grid17():
+    for row in range(17):
+        for col in range(17):
+            yield row, col, 20 + col * 10, 20 + row * 10
+
+
+def bkt_halftone(theme="light"):
+    # The first sketch, but the gold shape hiding in the dots is "BKT".
+    letters, out = letter_cells(TALL, 0, 5), []
+    for row, col, x, y in grid17():
+        if (row, col) in letters:
+            out.append(f'<circle cx="{x}" cy="{y}" r="4.4" fill="{GOLD}"/>')
+        elif math.hypot(x - 100, y - 100) < 93:
+            out.append(f'<circle cx="{x}" cy="{y}" r="1.4" fill="{INK[theme]}"/>')
+    return "\n".join(out)
+
+
+def bkt_binary(theme="light"):
+    # Same, in the hollow and filled language: letters are the learned dots.
+    letters, out = letter_cells(TALL, 0, 5), []
+    for row, col, x, y in grid17():
+        if (row, col) in letters:
+            out.append(dot(x, y, 4.3, True, theme))
+        elif math.hypot(x - 100, y - 100) < 93:
+            out.append(dot(x, y, 3.6, False, theme, stroke=1.4))
+    return "\n".join(out)
+
+
+def bkt_gold_k(theme="light"):
+    # Letters only, no field. The K, for knowledge, is the gold one.
+    letters = letter_cells(TALL, 0, 5)
+    return "\n".join(
+        f'<circle cx="{20 + c * 10}" cy="{20 + r * 10}" r="4.4" '
+        f'fill="{GOLD if name == "K" else INK[theme]}"/>'
+        for (r, c), name in letters.items()
+    )
+
+
+def k_halftone(theme="light"):
+    # One letter on the coarse grid: a K of filled dots in a hollow disc.
+    out = []
+    for row, col, x, y in disc_lattice():
+        on = 1 <= row <= 7 and 2 <= col <= 6 and TALL["K"][row - 1][col - 2] == "1"
+        out.append(dot(x, y, 6.8, on, theme))
+    return "\n".join(out)
+
+
+def python_bkt(theme="light"):
+    # The Python outline as the field of small dots, BKT as the gold shape.
+    letters, cover = letter_cells(SHORT, 3, 6), {}
+    for i, (x, y, kind, c) in enumerate(snake_cells()):
+        cover[divmod(i, 17)] = c
+    out = []
+    for row, col, x, y in grid17():
+        if (row, col) in letters:
+            out.append(f'<circle cx="{x}" cy="{y}" r="4.5" fill="{GOLD}"/>')
+        elif cover[(row, col)] > 0.3:
+            out.append(f'<circle cx="{x}" cy="{y}" r="1.8" fill="{INK[theme]}"/>')
+    return "\n".join(out)
+
+
+def python_bkt_gaps(theme="light"):
+    # The two snakes in solid dots, with BKT left out as gaps.
+    letters, out = letter_cells(SHORT, 3, 6), []
+    for i, (x, y, kind, c) in enumerate(snake_cells()):
+        if c > 0.45 and divmod(i, 17) not in letters:
+            fill = INK[theme] if kind == "b" else GOLD
+            out.append(f'<circle cx="{x}" cy="{y}" r="4.2" fill="{fill}"/>')
+    return "\n".join(out)
+
+
+ROUND_SIX = {
+    "bkt-halftone": (
+        "L1 · BKT halftone",
+        "The first sketch, with BKT as the gold shape in the dots.",
+        bkt_halftone,
+    ),
+    "bkt-binary": (
+        "L2 · BKT binary",
+        "Hollow field, filled letters.",
+        bkt_binary,
+    ),
+    "bkt-gold-k": (
+        "L3 · Gold K",
+        "Letters only. The K, for knowledge, is gold.",
+        bkt_gold_k,
+    ),
+    "k-halftone": (
+        "L4 · K halftone",
+        "One letter on the coarse grid, filled inside a hollow disc.",
+        k_halftone,
+    ),
+    "python-bkt": (
+        "L5 · BKT in Python",
+        "The Python outline as the small-dot field, BKT in gold.",
+        python_bkt,
+    ),
+    "python-bkt-gaps": (
+        "L6 · BKT cut from Python",
+        "The two snakes in solid dots, BKT left out as gaps.",
+        python_bkt_gaps,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -743,7 +875,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -798,6 +930,16 @@ def main():
                 "The hidden state jumps once. Belief has no smooth curve either:",
                 "it jumps after every answer, up when correct and down when",
                 "wrong. The levels come from real BKT updates for eight answers.",
+            ],
+        ),
+        "sheet-6.svg": sheet(
+            first,
+            ROUND_SIX,
+            "Round six: halftone forming BKT",
+            [
+                "L1 to L4 hide the letters in the dots. L5 and L6 put them inside",
+                "the Python outline, which is a PSF trademark: those two are for",
+                "discussion and would need the PSF's permission to use.",
             ],
         ),
     }
