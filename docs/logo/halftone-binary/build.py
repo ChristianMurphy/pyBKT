@@ -320,6 +320,103 @@ ROUND_TWO = {
 }
 
 
+# Round three: the halftone in the shape of Python's two-snakes logo. Each
+# cell is the snake it falls in (b for the top one, y for the bottom one) and
+# how much of the cell that snake covers, from 1 to 9. The grid was sampled
+# from the official logo. That logo is a trademark of the Python Software
+# Foundation, so these are for discussion and would need the PSF's permission
+# to use.
+SNAKES = [
+    "..........b5b7b8b8b8b7b4..........",
+    "........b4b6b4b9b9b9b9b9b3........",
+    "........b5b6b3b9b9b9b9b9b5........",
+    "........b4b8b8b8b8b9b9b9b5........",
+    "..b2b5b6b6b6b6b6b7b9b9b9b5y5y6y3..",
+    "b2b9b9b9b9b9b9b9b9b9b9b9b5y8y9y9y2",
+    "b6b9b9b9b9b9b9b9b9b9b9b9b4y9y9y9y5",
+    "b8b9b9b9b9b9b9b9b9b9b9b8y4y9y9y9y7",
+    "b8b9b9b9b8b4y2y2y2y2y3y5y9y9y9y9y8",
+    "b8b9b9b9b3y8y9y9y9y9y9y9y9y9y9y9y7",
+    "b6b9b9b8y5y9y9y9y9y9y9y9y9y9y9y9y5",
+    "b2b9b9b8y5y9y9y9y9y9y9y9y9y9y9y9y2",
+    "..b3b5b4y5y9y9y9y7y5y5y5y5y5y5y3..",
+    "........y5y9y9y9y8y8y8y8y4........",
+    "........y5y9y9y9y9y9y2y6y5........",
+    "........y3y9y9y9y9y9y4y7y3........",
+    "..........y3y6y8y9y8y6y2..........",
+]
+
+
+def snake_cells():
+    """Position, snake and coverage (0 to 1) of every cell in the grid."""
+    for row, line in enumerate(SNAKES):
+        for col in range(17):
+            kind, cover = line[2 * col], line[2 * col + 1]
+            x, y = 20 + col * 10, 20 + row * 10
+            yield x, y, kind, (0 if kind == "." else int(cover) / 9)
+
+
+def python_halftone(theme="light", field=False):
+    # The first sketch's graded dots, in the outline of the two snakes.
+    out = []
+    for x, y, kind, cover in snake_cells():
+        if kind == ".":
+            if field and math.hypot(x - 100, y - 100) < 96:
+                out.append(f'<circle cx="{x}" cy="{y}" r="1.2" fill="{INK[theme]}"/>')
+            continue
+        fill = INK[theme] if kind == "b" else GOLD
+        out.append(f'<circle cx="{x}" cy="{y}" r="{1 + 3.6 * cover:.1f}" fill="{fill}"/>')
+    return "\n".join(out)
+
+
+def python_field(theme="light"):
+    # The same, sitting in a disc of small dots like the first sketch.
+    return python_halftone(theme, field=True)
+
+
+def python_binary(theme="light"):
+    # Every dot the same size, on or off.
+    return "\n".join(
+        f'<circle cx="{x}" cy="{y}" r="4.2" fill="{INK[theme] if kind == "b" else GOLD}"/>'
+        for x, y, kind, cover in snake_cells()
+        if cover > 0.45
+    )
+
+
+def python_states(theme="light"):
+    # The two snakes as the two hidden states: the top one hollow
+    # (unlearned), the bottom one filled (learned).
+    return "\n".join(
+        dot(x, y, 4.2, kind == "y", theme, stroke=1.7)
+        for x, y, kind, cover in snake_cells()
+        if cover > 0.45
+    )
+
+
+ROUND_THREE = {
+    "python-halftone": (
+        "P1 · Python halftone",
+        "The first sketch's graded dots in the two-snakes outline.",
+        python_halftone,
+    ),
+    "python-field": (
+        "P2 · Python in a field",
+        "The same, inside a disc of small dots like the first sketch.",
+        python_field,
+    ),
+    "python-binary": (
+        "P3 · Python binary",
+        "Every dot the same size, on or off.",
+        python_binary,
+    ),
+    "python-states": (
+        "P4 · Python two states",
+        "Top snake hollow (unlearned), bottom snake filled (learned).",
+        python_states,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -396,7 +493,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -421,6 +518,16 @@ def main():
                 "1a to 1d stay with the binary halftone and vary its grid and fill.",
                 "5a to 5d are other ways to draw what the stepped disc shows:",
                 "one hidden state that jumps from unlearned to learned.",
+            ],
+        ),
+        "sheet-3.svg": sheet(
+            first,
+            ROUND_THREE,
+            "Round three: halftone in the Python shape",
+            [
+                "The dots are sampled from Python's two-snakes logo. That logo is",
+                "a PSF trademark, so these are for discussion only: using one",
+                "would need the Python Software Foundation's permission.",
             ],
         ),
     }
