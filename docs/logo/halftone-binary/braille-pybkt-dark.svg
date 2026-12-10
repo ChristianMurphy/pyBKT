@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<circle cx="55" cy="26" r="9.5" fill="#F6F2E9"/>
+<circle cx="55" cy="51" r="9.5" fill="#F6F2E9"/>
+<circle cx="55" cy="76" r="9.5" fill="#F6F2E9"/>
+<circle cx="80" cy="26" r="9.5" fill="#F6F2E9"/>
+<circle cx="80" cy="51" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="80" cy="76" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="120" cy="26" r="9.5" fill="#F6F2E9"/>
+<circle cx="120" cy="51" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="120" cy="76" r="9.5" fill="#F6F2E9"/>
+<circle cx="145" cy="26" r="9.5" fill="#F6F2E9"/>
+<circle cx="145" cy="51" r="9.5" fill="#F6F2E9"/>
+<circle cx="145" cy="76" r="9.5" fill="#F6F2E9"/>
+<circle cx="22.5" cy="124" r="9.5" fill="#FDB515"/>
+<circle cx="22.5" cy="149" r="9.5" fill="#FDB515"/>
+<circle cx="22.5" cy="174" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="47.5" cy="124" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="47.5" cy="149" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="47.5" cy="174" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="87.5" cy="124" r="9.5" fill="#FDB515"/>
+<circle cx="87.5" cy="149" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="87.5" cy="174" r="9.5" fill="#FDB515"/>
+<circle cx="112.5" cy="124" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="112.5" cy="149" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="112.5" cy="174" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="152.5" cy="124" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+<circle cx="152.5" cy="149" r="9.5" fill="#FDB515"/>
+<circle cx="152.5" cy="174" r="9.5" fill="#FDB515"/>
+<circle cx="177.5" cy="124" r="9.5" fill="#FDB515"/>
+<circle cx="177.5" cy="149" r="9.5" fill="#FDB515"/>
+<circle cx="177.5" cy="174" r="7.9" fill="none" stroke="#F6F2E9" stroke-width="3.2"/>
+</svg>

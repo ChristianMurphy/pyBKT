@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<circle cx="24" cy="74" r="11" fill="#FDB515"/>
+<circle cx="24" cy="100" r="11" fill="#FDB515"/>
+<circle cx="24" cy="126" r="3.2" fill="#002676"/>
+<circle cx="50" cy="74" r="3.2" fill="#002676"/>
+<circle cx="50" cy="100" r="3.2" fill="#002676"/>
+<circle cx="50" cy="126" r="3.2" fill="#002676"/>
+<circle cx="87" cy="74" r="11" fill="#FDB515"/>
+<circle cx="87" cy="100" r="3.2" fill="#002676"/>
+<circle cx="87" cy="126" r="11" fill="#FDB515"/>
+<circle cx="113" cy="74" r="3.2" fill="#002676"/>
+<circle cx="113" cy="100" r="3.2" fill="#002676"/>
+<circle cx="113" cy="126" r="3.2" fill="#002676"/>
+<circle cx="150" cy="74" r="3.2" fill="#002676"/>
+<circle cx="150" cy="100" r="11" fill="#FDB515"/>
+<circle cx="150" cy="126" r="11" fill="#FDB515"/>
+<circle cx="176" cy="74" r="11" fill="#FDB515"/>
+<circle cx="176" cy="100" r="11" fill="#FDB515"/>
+<circle cx="176" cy="126" r="3.2" fill="#002676"/>
+</svg>

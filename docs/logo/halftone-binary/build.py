@@ -799,6 +799,121 @@ ROUND_SIX = {
 }
 
 
+# Round seven: BKT in braille. A braille cell is two columns of three dots,
+# numbered 1 to 3 down the left and 4 to 6 down the right, and each dot is
+# either raised or flat, so it is already a hollow-or-filled code.
+BRAILLE = {"p": "1234", "y": "13456", "b": "12", "k": "13", "t": "2345"}
+
+
+def braille(word, x0, y0, pitch, gap):
+    """Yield x, y, raised, letter for the six positions of each cell."""
+    for i, letter in enumerate(word):
+        for n in range(6):
+            x = x0 + i * (pitch + gap) + (n // 3) * pitch
+            y = y0 + (n % 3) * pitch
+            yield x, y, str(n + 1) in BRAILLE[letter], letter
+
+
+def bkt_cells():
+    return braille("bkt", 24, 74, 26, 37)
+
+
+def braille_binary(theme="light"):
+    # Raised dots filled, flat dots hollow.
+    return "\n".join(dot(x, y, 10, up, theme, stroke=3.4) for x, y, up, _ in bkt_cells())
+
+
+def braille_raised(theme="light"):
+    # Only the raised dots, as braille is printed. The k is gold.
+    return "\n".join(
+        f'<circle cx="{x}" cy="{y}" r="10.5" fill="{GOLD if c == "k" else INK[theme]}"/>'
+        for x, y, up, c in bkt_cells()
+        if up
+    )
+
+
+def braille_two_size(theme="light"):
+    # The first sketch's language: raised dots large and gold, flat dots small.
+    return "\n".join(
+        f'<circle cx="{x}" cy="{y}" r="{11 if up else 3.2}" '
+        f'fill="{GOLD if up else INK[theme]}"/>'
+        for x, y, up, _ in bkt_cells()
+    )
+
+
+def braille_field(theme="light"):
+    # The braille sitting inside the first sketch's disc of small dots.
+    cells = {(x, y): up for x, y, up, _ in braille("bkt", 35, 74, 26, 26)}
+    out = []
+    for i in range(-5, 16):
+        for j in range(-6, 9):
+            x, y = 35 + 13 * i, 74 + 13 * j
+            if (x, y) in cells or math.hypot(x - 100, y - 100) > 88:
+                continue
+            out.append(f'<circle cx="{x:g}" cy="{y:g}" r="1.5" fill="{INK[theme]}"/>')
+    for (x, y), up in cells.items():
+        out.append(dot(x, y, 8.5, True, theme) if up else dot(x, y, 6, False, theme, stroke=2))
+    return "\n".join(out)
+
+
+def braille_pybkt(theme="light"):
+    # Two lines to fill a square: "py" hollow-and-ink above, "bkt" below.
+    out = []
+    for x, y, up, _ in braille("py", 55, 26, 25, 40):
+        out.append(
+            f'<circle cx="{x}" cy="{y}" r="9.5" fill="{INK[theme]}"/>'
+            if up
+            else dot(x, y, 9.5, False, theme, stroke=3.2)
+        )
+    for x, y, up, _ in braille("bkt", 22.5, 124, 25, 40):
+        out.append(dot(x, y, 9.5, up, theme, stroke=3.2))
+    return "\n".join(out)
+
+
+def braille_tile(theme="light"):
+    # A solid tile, like an embossed plate: raised dots gold, flat dots dim.
+    ground = INK[theme]
+    flat = "#33518F" if theme == "light" else "#D5D2CB"
+    out = [f'<rect x="12" y="46" width="176" height="108" rx="20" fill="{ground}"/>']
+    for x, y, up, _ in braille("bkt", 32, 76, 24, 32):
+        out.append(f'<circle cx="{x}" cy="{y}" r="{9.5 if up else 5}" fill="{GOLD if up else flat}"/>')
+    return "\n".join(out)
+
+
+ROUND_SEVEN = {
+    "braille-binary": (
+        "R1 · Braille binary",
+        "b, k, t as three cells: raised dots filled, flat dots hollow.",
+        braille_binary,
+    ),
+    "braille-raised": (
+        "R2 · Raised only",
+        "Just the raised dots, as braille is printed. The k is gold.",
+        braille_raised,
+    ),
+    "braille-two-size": (
+        "R3 · Two sizes",
+        "First-sketch style: raised dots large gold, flat dots small.",
+        braille_two_size,
+    ),
+    "braille-field": (
+        "R4 · Braille in a field",
+        "The cells inside the first sketch's disc of small dots.",
+        braille_field,
+    ),
+    "braille-pybkt": (
+        "R5 · py over bkt",
+        "Two lines fill the square: py in blue, bkt in gold.",
+        braille_pybkt,
+    ),
+    "braille-tile": (
+        "R6 · Embossed tile",
+        "A solid plate: raised dots gold, flat dots dim.",
+        braille_tile,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -875,7 +990,7 @@ def sheet(reference, concepts, heading, notes):
 
 
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -940,6 +1055,16 @@ def main():
                 "L1 to L4 hide the letters in the dots. L5 and L6 put them inside",
                 "the Python outline, which is a PSF trademark: those two are for",
                 "discussion and would need the PSF's permission to use.",
+            ],
+        ),
+        "sheet-7.svg": sheet(
+            first,
+            ROUND_SEVEN,
+            "Round seven: BKT in braille",
+            [
+                "b is dots 1 and 2, k is dots 1 and 3, t is dots 2, 3, 4 and 5.",
+                "Every position in a cell is raised or flat, so braille is",
+                "already a hollow-or-filled code, read by touch, not sight.",
             ],
         ),
     }

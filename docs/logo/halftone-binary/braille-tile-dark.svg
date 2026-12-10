@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<rect x="12" y="46" width="176" height="108" rx="20" fill="#F6F2E9"/>
+<circle cx="32" cy="76" r="9.5" fill="#FDB515"/>
+<circle cx="32" cy="100" r="9.5" fill="#FDB515"/>
+<circle cx="32" cy="124" r="5" fill="#D5D2CB"/>
+<circle cx="56" cy="76" r="5" fill="#D5D2CB"/>
+<circle cx="56" cy="100" r="5" fill="#D5D2CB"/>
+<circle cx="56" cy="124" r="5" fill="#D5D2CB"/>
+<circle cx="88" cy="76" r="9.5" fill="#FDB515"/>
+<circle cx="88" cy="100" r="5" fill="#D5D2CB"/>
+<circle cx="88" cy="124" r="9.5" fill="#FDB515"/>
+<circle cx="112" cy="76" r="5" fill="#D5D2CB"/>
+<circle cx="112" cy="100" r="5" fill="#D5D2CB"/>
+<circle cx="112" cy="124" r="5" fill="#D5D2CB"/>
+<circle cx="144" cy="76" r="5" fill="#D5D2CB"/>
+<circle cx="144" cy="100" r="9.5" fill="#FDB515"/>
+<circle cx="144" cy="124" r="9.5" fill="#FDB515"/>
+<circle cx="168" cy="76" r="9.5" fill="#FDB515"/>
+<circle cx="168" cy="100" r="9.5" fill="#FDB515"/>
+<circle cx="168" cy="124" r="5" fill="#D5D2CB"/>
+</svg>
