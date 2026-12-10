@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 200 200">
+<circle cx="158.333" cy="51.6667" r="18.1333" fill="#FDB515"/>
+<circle cx="105" cy="105" r="18.1333" fill="#FDB515"/>
+<circle cx="158.333" cy="105" r="18.1333" fill="#FDB515"/>
+<circle cx="51.6667" cy="158.333" r="18.1333" fill="#FDB515"/>
+<circle cx="105" cy="158.333" r="18.1333" fill="#FDB515"/>
+<circle cx="158.333" cy="158.333" r="18.1333" fill="#FDB515"/>
+<circle cx="41.6667" cy="41.6667" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="95" cy="41.6667" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="148.333" cy="41.6667" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="41.6667" cy="95" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="95" cy="95" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="148.333" cy="95" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="41.6667" cy="148.333" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="95" cy="148.333" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+<circle cx="148.333" cy="148.333" r="15.8333" fill="none" stroke="#F6F2E9" stroke-width="4.6"/>
+</svg>
