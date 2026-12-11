@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pyBKT logo guessing game</title>
+<meta name="claude:search" content="A short guessing quiz about the hidden meanings in the pyBKT logo, a disc of small blue dots around a gold core with a few dots missing. You answer eight multiple-choice questions, each revealing one idea behind the mark and a little about Bayesian Knowledge Tracing. The logo sits beside the questions and highlights the detail each answer is about.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: logo pinned on the left as the thing being studied, one question card on the right; stacks on phones. */
+:root{
+  --bg:#F4F6FB; --panel:#FFFFFF; --ink:#002676; --text:#1B2540; --muted:#5B6685;
+  --gold:#FDB515; --line:#D6DCEB; --good:#1C7C54; --miss:#B4472D; --stage:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#020F33; --panel:#0A1E55; --ink:#F6F2E9; --text:#EEF1FA; --muted:#A9B5D6;
+    --line:#26397A; --good:#6FD3A4; --miss:#FF9E85; --stage:#002676; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#020F33; --panel:#0A1E55; --ink:#F6F2E9; --text:#EEF1FA; --muted:#A9B5D6;
+  --line:#26397A; --good:#6FD3A4; --miss:#FF9E85; --stage:#002676; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 20px 56px;display:grid;gap:28px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
+header{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;color:var(--ink);text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.stage{background:var(--stage);border:1px solid var(--line);border-radius:20px;padding:18px;position:sticky;top:16px;display:flex;flex-direction:column;gap:10px}
+.stage svg{width:100%;height:auto;display:block}
+.f{fill:var(--ink)} .g{fill:var(--gold)}
+.hole{fill:none;stroke:var(--miss);stroke-width:1.6;stroke-dasharray:3 2.4;opacity:0;transition:opacity .4s}
+.cell rect{fill:none;stroke:var(--ink);stroke-width:1.4;opacity:0;transition:opacity .4s}
+.cell text{font-family:var(--display);font-weight:800;font-size:15px;text-anchor:middle;fill:var(--ink);opacity:0;transition:opacity .4s}
+.show-holes .hole{opacity:1}
+.show-cells .cell rect,.show-cells .cell text{opacity:1}
+.dim-field .f{opacity:.18;transition:opacity .4s}
+.dim-core .g{opacity:.25;transition:opacity .4s}
+.caption{font-size:14px;color:var(--muted);min-height:1.5em;margin:0;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.progress{display:flex;gap:6px}
+.progress i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress i.done{background:var(--gold)}
+.progress i.now{background:var(--ink)}
+.count{font-size:14px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;margin:0}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted)}
+.options{display:flex;flex-direction:column;gap:10px}
+.options button{font:inherit;font-weight:500;text-align:left;color:var(--text);background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer}
+.options button:hover:not(:disabled){border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.options button:disabled{cursor:default}
+.options button.right{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.options button.right::after{content:"  ✓";color:var(--good);font-weight:600}
+.options button.wrong{border-color:var(--miss);color:var(--muted)}
+.options button.wrong::after{content:"  ✗";color:var(--miss)}
+.reveal{border-left:4px solid var(--gold);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:6px}
+.reveal strong{font-family:var(--display);font-size:19px}
+.reveal p{margin:0}
+.next{align-self:flex-start;font:inherit;font-weight:600;background:var(--ink);color:var(--panel);border:0;border-radius:12px;padding:12px 22px;cursor:pointer}
+.score{font-family:var(--display);font-weight:800;font-size:56px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;margin:0}
+.recap{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+[hidden]{display:none!important}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static;max-width:340px;margin:0 auto;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>What is this logo hiding?</h1>
+    <p>This is a proposed logo for pyBKT, a Python library that estimates what a student knows from the answers they give. Eight quick guesses. No background needed: each question gives you a nudge.</p>
+  </header>
+  <div class="stage" id="stage">
+    <svg viewBox="0 0 200 200" role="img" aria-label="The pyBKT logo: a disc of small blue dots around a core of larger gold dots, with a few dots missing">
+<circle cx="57.5" cy="32" r="2.5" class="f"/>
+<circle cx="74.5" cy="32" r="2.5" class="f"/>
+<circle cx="91.5" cy="32" r="2.5" class="f"/>
+<circle cx="108.5" cy="32" r="2.5" class="f"/>
+<circle cx="125.5" cy="32" r="2.5" class="f"/>
+<circle cx="142.5" cy="32" r="2.5" class="f"/>
+<circle cx="40.5" cy="49" r="2.5" class="f"/>
+<circle cx="57.5" cy="49" r="2.5" class="f"/>
+<circle cx="74.5" cy="49" r="2.5" class="f"/>
+<circle cx="91.5" cy="49" r="4.2" class="g"/>
+<circle cx="108.5" cy="49" r="4.2" class="g"/>
+<circle cx="125.5" cy="49" r="2.5" class="f"/>
+<circle cx="142.5" cy="49" r="2.5" class="f"/>
+<circle cx="159.5" cy="49" r="2.5" class="f"/>
+<circle cx="23.5" cy="66" r="2.5" class="f"/>
+<circle cx="40.5" cy="66" r="2.5" class="f"/>
+<circle cx="57.5" cy="66" r="3.6" class="g"/>
+<circle cx="74.5" cy="66" r="6.0" class="g"/>
+<circle cx="91.5" cy="66" r="7.6" class="g"/>
+<circle cx="108.5" cy="66" r="7.6" class="g"/>
+<circle cx="125.5" cy="66" r="6.0" class="g"/>
+<circle cx="142.5" cy="66" r="3.6" class="g"/>
+<circle cx="159.5" cy="66" r="2.5" class="f"/>
+<circle cx="176.5" cy="66" r="2.5" class="f"/>
+<circle cx="23.5" cy="83" r="2.5" class="f"/>
+<circle cx="57.5" cy="83" r="5.4" class="g"/>
+<circle cx="74.5" cy="83" r="7.7" class="g"/>
+<circle cx="108.5" cy="83" r="7.7" class="g"/>
+<circle cx="125.5" cy="83" r="7.7" class="g"/>
+<circle cx="142.5" cy="83" r="5.4" class="g"/>
+<circle cx="176.5" cy="83" r="2.5" class="f"/>
+<circle cx="23.5" cy="100" r="2.5" class="f"/>
+<circle cx="57.5" cy="100" r="6.0" class="g"/>
+<circle cx="74.5" cy="100" r="7.7" class="g"/>
+<circle cx="91.5" cy="100" r="7.7" class="g"/>
+<circle cx="108.5" cy="100" r="7.7" class="g"/>
+<circle cx="125.5" cy="100" r="7.7" class="g"/>
+<circle cx="176.5" cy="100" r="2.5" class="f"/>
+<circle cx="23.5" cy="117" r="2.5" class="f"/>
+<circle cx="40.5" cy="117" r="2.5" class="f"/>
+<circle cx="57.5" cy="117" r="5.4" class="g"/>
+<circle cx="74.5" cy="117" r="7.7" class="g"/>
+<circle cx="108.5" cy="117" r="7.7" class="g"/>
+<circle cx="125.5" cy="117" r="7.7" class="g"/>
+<circle cx="159.5" cy="117" r="2.5" class="f"/>
+<circle cx="176.5" cy="117" r="2.5" class="f"/>
+<circle cx="23.5" cy="134" r="2.5" class="f"/>
+<circle cx="40.5" cy="134" r="2.5" class="f"/>
+<circle cx="57.5" cy="134" r="3.6" class="g"/>
+<circle cx="74.5" cy="134" r="6.0" class="g"/>
+<circle cx="91.5" cy="134" r="7.6" class="g"/>
+<circle cx="108.5" cy="134" r="7.6" class="g"/>
+<circle cx="125.5" cy="134" r="6.0" class="g"/>
+<circle cx="142.5" cy="134" r="3.6" class="g"/>
+<circle cx="159.5" cy="134" r="2.5" class="f"/>
+<circle cx="176.5" cy="134" r="2.5" class="f"/>
+<circle cx="40.5" cy="151" r="2.5" class="f"/>
+<circle cx="57.5" cy="151" r="2.5" class="f"/>
+<circle cx="74.5" cy="151" r="2.5" class="f"/>
+<circle cx="91.5" cy="151" r="4.2" class="g"/>
+<circle cx="108.5" cy="151" r="4.2" class="g"/>
+<circle cx="125.5" cy="151" r="2.5" class="f"/>
+<circle cx="142.5" cy="151" r="2.5" class="f"/>
+<circle cx="159.5" cy="151" r="2.5" class="f"/>
+<circle cx="57.5" cy="168" r="2.5" class="f"/>
+<circle cx="74.5" cy="168" r="2.5" class="f"/>
+<circle cx="91.5" cy="168" r="2.5" class="f"/>
+<circle cx="108.5" cy="168" r="2.5" class="f"/>
+<circle cx="125.5" cy="168" r="2.5" class="f"/>
+<circle cx="142.5" cy="168" r="2.5" class="f"/>
+<circle class="hole" cx="40.5" cy="83" r="6.2"/>
+<circle class="hole" cx="40.5" cy="100" r="6.2"/>
+<circle class="hole" cx="91.5" cy="83" r="6.2"/>
+<circle class="hole" cx="91.5" cy="117" r="6.2"/>
+<circle class="hole" cx="142.5" cy="100" r="6.2"/>
+<circle class="hole" cx="142.5" cy="117" r="6.2"/>
+<circle class="hole" cx="159.5" cy="83" r="6.2"/>
+<circle class="hole" cx="159.5" cy="100" r="6.2"/>
+<g class="cell"><rect x="31.0" y="73.5" width="36" height="53" rx="7"/><text x="49.0" y="143">b</text></g>
+<g class="cell"><rect x="82.0" y="73.5" width="36" height="53" rx="7"/><text x="100.0" y="143">k</text></g>
+<g class="cell"><rect x="133.0" y="73.5" width="36" height="53" rx="7"/><text x="151.0" y="143">t</text></g>
+    </svg>
+    <p class="caption" id="caption">Take a good look first.</p>
+  </div>
+  <main class="card" id="card" aria-live="polite"></main>
+</div>
+<script>
+const QUESTIONS = [
+  {q:"Squint, or lean back from the screen. What do all the dots add up to?",
+   lead:"Old newspaper photos are printed the same way: nothing but dots.",
+   options:["A glowing gold center","A checkerboard","The letter O"], answer:0,
+   title:"A picture made of dots",
+   reveal:"No single dot means much. Together they form a gold core. That printing trick is called halftone, and it is the whole idea of the mark.",
+   stage:"", caption:"Many dots, one picture."},
+  {q:"pyBKT watches a student answer practice questions. If each small blue dot is one answer, what is the gold core?",
+   lead:"Think about what a teacher is really trying to find out.",
+   options:["The student's grade","What the student actually knows","How many questions were asked"], answer:1,
+   title:"What the student knows",
+   reveal:"You can see answers. You cannot see knowledge. BKT (Bayesian Knowledge Tracing) works out the second from the first, the way your eye works out the core from the dots.",
+   stage:"dim-field", caption:"The core is the knowledge; the field is the answers."},
+  {q:"Why do the gold dots get bigger toward the middle?",
+   lead:"One answer could be luck. Twenty answers are harder to argue with.",
+   options:["Just decoration","The questions get harder","Confidence grows as evidence piles up"], answer:2,
+   title:"Growing confidence",
+   reveal:"After one answer the model is unsure. After many, its belief firms up. Bigger dots stand for a stronger belief.",
+   stage:"dim-field", caption:"Bigger dot, stronger belief."},
+  {q:"Now look closely at the grid. Something is off. What?",
+   lead:"Count along the middle three rows.",
+   options:["Some dots are missing","One dot is a different color","The core is off-center"], answer:0,
+   title:"Eight dots are missing",
+   reveal:"Eight spots in the grid are empty. They are not a printing mistake.",
+   stage:"show-holes", caption:"The eight gaps, circled."},
+  {q:"The gaps spell something, in a code that is made of dots. Which code?",
+   lead:"It is usually read with fingertips.",
+   options:["Morse code","A QR code","Braille"], answer:2,
+   title:"Braille for b, k, t",
+   reveal:"A braille letter is a block two dots wide and three tall. The gaps mark the raised dots for b, k and t.",
+   stage:"show-holes show-cells", caption:"Three braille cells: b, k, t."},
+  {q:"Why write the name as gaps, and not as dots?",
+   lead:"Remember what the gold core stands for.",
+   options:["To save ink","Because the thing BKT cares about can only be inferred, never seen","So it is easier to read"], answer:1,
+   title:"Known only by inference",
+   reveal:"The letters are not drawn. You work them out from what surrounds them. That is exactly how BKT treats knowledge: hidden, and inferred from evidence.",
+   stage:"show-cells dim-core", caption:"The name is there only as an absence."},
+  {q:"Each braille spot is either raised or flat. BKT also gives every skill just two hidden states. Which two?",
+   lead:"Not what you see on the worksheet. What is going on in the student's head.",
+   options:["Right or wrong","Easy or hard","Not learned yet, or learned"], answer:2,
+   title:"Not learned, or learned",
+   reveal:"Right or wrong is what you observe. Behind it, the model assumes a skill is either learned or not. A student can still guess right without knowing, or slip up while knowing, which is why it takes many answers to tell.",
+   stage:"show-holes", caption:"Dot or gap. Learned or not."},
+  {q:"Last one. Whose colors are deep blue and gold?",
+   lead:"pyBKT comes from a university research lab in California.",
+   options:["UC Berkeley","IKEA","The Los Angeles Lakers"], answer:0,
+   title:"Berkeley Blue and California Gold",
+   reveal:"The library is built at UC Berkeley. Happy accident: Python's own logo is blue and yellow too.",
+   stage:"", caption:"Berkeley Blue, California Gold."}
+];
+const card = document.getElementById("card"), stage = document.getElementById("stage"), caption = document.getElementById("caption");
+let index = 0, score = 0;
+function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+function setStage(classes, text){ stage.className = "stage " + classes; caption.textContent = text; }
+function progress(){
+  const bar = el("div","progress");
+  QUESTIONS.forEach((_, i) => bar.appendChild(el("i", i < index ? "done" : i === index ? "now" : "")));
+  return bar;
+}
+function showQuestion(){
+  const item = QUESTIONS[index];
+  card.replaceChildren();
+  // Keep earlier discoveries visible, but do not give away this question's answer.
+  const prev = index > 0 ? QUESTIONS[index - 1] : null;
+  setStage(prev && index !== 3 ? prev.stage : "", prev ? prev.caption : "Take a good look first.");
+  card.append(progress(), el("p","count","Question " + (index + 1) + " of " + QUESTIONS.length), el("h2","",item.q), el("p","lead","Hint: " + item.lead));
+  const options = el("div","options");
+  item.options.forEach((label, i) => {
+    const button = el("button","",label);
+    button.type = "button";
+    button.addEventListener("click", () => choose(i, options));
+    options.appendChild(button);
+  });
+  card.appendChild(options);
+}
+function choose(picked, options){
+  const item = QUESTIONS[index];
+  if(picked === item.answer) score++;
+  [...options.children].forEach((button, i) => {
+    button.disabled = true;
+    if(i === item.answer) button.classList.add("right");
+    else if(i === picked) button.classList.add("wrong");
+  });
+  setStage(item.stage, item.caption);
+  const reveal = el("div","reveal");
+  reveal.append(el("strong","",(picked === item.answer ? "Yes. " : "Not quite. ") + item.title), el("p","",item.reveal));
+  const next = el("button","next", index === QUESTIONS.length - 1 ? "See my score" : "Next question");
+  next.type = "button";
+  next.addEventListener("click", () => { index++; index < QUESTIONS.length ? showQuestion() : showScore(); });
+  card.append(reveal, next);
+  next.focus();
+}
+function showScore(){
+  card.replaceChildren();
+  setStage("show-holes show-cells", "Dots for answers, gold for knowledge, gaps for b, k, t.");
+  const verdict = score === 8 ? "You read it like a native." : score >= 6 ? "Sharp eyes." : score >= 3 ? "You found the big ideas." : "Now you know what to look for.";
+  card.append(el("p","count","Your score"), el("p","score", score + " / " + QUESTIONS.length), el("h2","",verdict));
+  const recap = el("ul","recap");
+  ["Small dots are answers; the gold core is the knowledge they point to.",
+   "Bigger dots mean a stronger belief.",
+   "Eight gaps spell b, k, t in braille.",
+   "The name is hidden, like the knowledge BKT infers.",
+   "Dot or gap, learned or not: two states.",
+   "Blue and gold for UC Berkeley."].forEach(line => recap.appendChild(el("li","",line)));
+  const again = el("button","next","Play again");
+  again.type = "button";
+  again.addEventListener("click", () => { index = 0; score = 0; showQuestion(); });
+  card.append(recap, again);
+}
+showQuestion();
+</script>
+</body>
+</html>
