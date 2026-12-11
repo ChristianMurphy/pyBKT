@@ -1249,6 +1249,66 @@ ROUND_TEN = {
 }
 
 
+# Round eleven: holes in the core, with fewer and larger dots.
+
+
+def gaps(theme, cols, rows, pitch, core, radius=84):
+    top, tiny = pitch * 0.45, pitch * 0.15
+    out = []
+    for x, y, d, up in core_points(cols, rows, pitch, radius):
+        if up:
+            continue
+        if d < core:
+            out.append(circle(x, y, min(top, tiny * 1.3 + (core - d) * pitch / 84), GOLD))
+        else:
+            out.append(circle(x, y, tiny, INK[theme]))
+    return "\n".join(out)
+
+
+def gaps_12(theme="light"):
+    return gaps(theme, 12, 11, 14, 52)
+
+
+def gaps_10(theme="light"):
+    return gaps(theme, 10, 9, 17, 56)
+
+
+def gaps_10_wide(theme="light"):
+    # Same grid, but the gold core reaches further out.
+    return gaps(theme, 10, 9, 17, 72)
+
+
+def gaps_8(theme="light"):
+    # The fewest dots that still fit three cells: the braille spans the mark.
+    return gaps(theme, 8, 7, 22, 70, 88)
+
+
+def gaps_8_gold(theme="light"):
+    # No blue field at all: a gold disc of dots with the holes in it.
+    return gaps(theme, 8, 7, 22, 200, 88)
+
+
+ROUND_ELEVEN = {
+    "gaps-12": ("H1 · 12 across", "One step coarser than C2.", gaps_12),
+    "gaps-10": ("H2 · 10 across", "Larger dots; the holes are easier to see.", gaps_10),
+    "gaps-10-wide": (
+        "H3 · 10 across, wide core",
+        "Same grid, with the gold reaching further out.",
+        gaps_10_wide,
+    ),
+    "gaps-8": (
+        "H4 · 8 across",
+        "The fewest dots that fit three cells.",
+        gaps_8,
+    ),
+    "gaps-8-gold": (
+        "H5 · 8 across, all gold",
+        "No blue field: a gold disc of dots with holes.",
+        gaps_8_gold,
+    ),
+}
+
+
 def svg(body, width, height, view=None):
     view = view or f"0 0 {width} {height}"
     return (
@@ -1324,8 +1384,110 @@ def sheet(reference, concepts, heading, notes):
     return svg("\n".join(parts), width, height)
 
 
+def contexts(key, draw):
+    """One mark shown on a paper, in a slide deck and on a website."""
+    font = 'font-family="Inter, Helvetica, Arial, sans-serif"'
+    serif = 'font-family="Georgia, \'Times New Roman\', serif"'
+    n = [0]
+
+    def mark(theme, x, y, size):
+        n[0] += 1
+        return place(draw(theme), x, y, size, f"{key}-ctx{n[0]}")
+
+    def text(x, y, body, size, fill, weight=400, family=font, anchor="start"):
+        return (
+            f'<text x="{x}" y="{y}" {family} font-size="{size}" font-weight="{weight}" '
+            f'fill="{fill}" text-anchor="{anchor}">{body}</text>'
+        )
+
+    def bars(x, y, widths, gap=13, height=5, fill="#D5DAE2"):
+        return "".join(
+            f'<rect x="{x}" y="{y + i * gap}" width="{w}" height="{height}" rx="2.5" '
+            f'fill="{fill}"/>'
+            for i, w in enumerate(widths)
+        )
+
+    shadow = 'filter="url(#shadow)"'
+    out = [
+        '<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">'
+        '<feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#002676" '
+        'flood-opacity="0.14"/></filter></defs>',
+        '<rect width="1920" height="900" fill="#EEF1F5"/>',
+        text(50, 70, "Paper", 22, BLUE, 700),
+        text(610, 70, "Slide deck", 22, BLUE, 700),
+        text(1250, 70, "Website", 22, BLUE, 700),
+    ]
+
+    # Paper: a title page with the mark above the title.
+    out += [
+        f'<rect x="50" y="100" width="500" height="700" fill="{WHITE}" {shadow}/>',
+        mark("light", 255, 140, 90),
+        text(300, 276, "pyBKT: An Accessible Python Library", 21, "#111", 700, serif, "middle"),
+        text(300, 304, "of Bayesian Knowledge Tracing Models", 21, "#111", 700, serif, "middle"),
+        text(300, 340, "First Author, Second Author, Third Author", 13, "#444", 400, serif, "middle"),
+        text(300, 360, "University of California, Berkeley", 12, "#666", 400, serif, "middle"),
+        text(100, 410, "ABSTRACT", 11, "#111", 700, serif),
+        bars(100, 424, [180, 190, 172, 186, 190, 160, 184, 190, 120]),
+        text(100, 566, "1. INTRODUCTION", 11, "#111", 700, serif),
+        bars(100, 580, [190, 176, 188, 190, 168, 182, 190, 174, 186, 190, 150, 180, 190, 100]),
+        bars(310, 424, [190, 182, 190, 170, 186, 190, 178, 190, 184, 164, 190, 188, 172, 190,
+                        180, 190, 166, 186, 190, 176, 190, 184, 190, 170, 188, 190, 140]),
+    ]
+
+    # Slides: a dark title slide and a light content slide.
+    out += [
+        f'<rect x="610" y="100" width="580" height="326" fill="{BLUE}" {shadow}/>',
+        mark("dark", 650, 168, 190),
+        text(870, 256, "pyBKT", 58, WHITE, 700),
+        text(872, 292, "Bayesian Knowledge Tracing in Python", 16, "#C9D3E6"),
+        f'<rect x="610" y="474" width="580" height="326" fill="{WHITE}" {shadow}/>',
+        text(650, 530, "Fitting a model", 26, BLUE, 700),
+        f'<rect x="650" y="556" width="290" height="150" rx="8" fill="#F3F5F9"/>',
+        bars(670, 578, [150, 220, 190, 120, 240, 170, 200], 17, 7, "#C5CCDA"),
+        f'<rect x="970" y="556" width="180" height="150" rx="8" fill="#F3F5F9"/>',
+        f'<path d="M990 686 H1040 V600 H1130" fill="none" stroke="{GOLD}" stroke-width="6"/>',
+        f'<rect x="610" y="752" width="580" height="48" fill="#F3F5F9"/>',
+        mark("light", 646, 760, 32),
+        text(686, 782, "pyBKT", 15, BLUE, 700),
+        text(1150, 782, "7", 13, GREY, 400, font, "end"),
+    ]
+
+    # Website: a browser window with the favicon, nav and hero.
+    out += [
+        f'<rect x="1250" y="100" width="620" height="700" rx="10" fill="{WHITE}" {shadow}/>',
+        '<path d="M1250 146 V110 A10 10 0 0 1 1260 100 H1860 A10 10 0 0 1 1870 110 V146 Z" '
+        'fill="#DDE2EA"/>',
+        '<circle cx="1272" cy="123" r="5.5" fill="#B9C0CC"/>'
+        '<circle cx="1290" cy="123" r="5.5" fill="#B9C0CC"/>'
+        '<circle cx="1308" cy="123" r="5.5" fill="#B9C0CC"/>',
+        f'<path d="M1330 146 V116 A8 8 0 0 1 1338 108 H1492 A8 8 0 0 1 1500 116 V146 Z" '
+        f'fill="{WHITE}"/>',
+        mark("light", 1342, 119, 16),
+        text(1366, 132, "pyBKT documentation", 12, "#333"),
+        f'<rect x="1250" y="146" width="620" height="56" fill="{WHITE}"/>',
+        '<rect x="1250" y="201" width="620" height="1" fill="#E3E7EE"/>',
+        mark("light", 1276, 158, 32),
+        text(1316, 181, "pyBKT", 18, BLUE, 700),
+        text(1640, 180, "Docs", 14, GREY),
+        text(1700, 180, "Examples", 14, GREY),
+        text(1790, 180, "GitHub", 14, GREY),
+        f'<rect x="1250" y="202" width="620" height="330" fill="{BLUE}"/>',
+        mark("dark", 1480, 226, 160),
+        text(1560, 430, "Knowledge tracing in Python", 28, WHITE, 700, font, "middle"),
+        '<rect x="1470" y="456" width="180" height="40" rx="6" fill="#0A1E55"/>',
+        text(1560, 481, "pip install pyBKT", 14, GOLD, 500,
+             'font-family="DejaVu Sans Mono, monospace"', "middle"),
+    ]
+    for i in range(3):
+        x = 1280 + i * 190
+        out.append(f'<rect x="{x}" y="560" width="170" height="120" rx="8" fill="#F3F5F9"/>')
+        out.append(bars(x + 18, 584, [90, 134, 120, 134, 80], 17, 7, "#C5CCDA"))
+    out.append(bars(1280, 712, [560, 520, 560, 380], 17, 7, "#E3E7EE"))
+    return svg("\n".join(out), 1920, 900)
+
+
 def main():
-    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT, **ROUND_NINE, **ROUND_TEN}.items():
+    for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT, **ROUND_NINE, **ROUND_TEN, **ROUND_ELEVEN}.items():
         for theme, suffix in (("light", ""), ("dark", "-dark")):
             path = os.path.join(HERE, f"{key}{suffix}.svg")
             with open(path, "w") as out:
@@ -1433,6 +1595,18 @@ def main():
             ],
         ),
     }
+    sheets["sheet-11.svg"] = sheet(
+        ("core-gaps", ROUND_NINE["core-gaps"]),
+        ROUND_ELEVEN,
+        "Round eleven: holes in the core, fewer dots",
+        [
+            "C2 is 14 dots across. These cut the grid down so each dot, and",
+            "each hole, is larger. The braille needs 8 columns, so 8 across",
+            "is the floor.",
+        ],
+    )
+    sheets["contexts-gaps-10.svg"] = contexts("gaps-10", gaps_10)
+    sheets["contexts-core-gaps.svg"] = contexts("core-gaps", core_gaps)
     for name, text in sheets.items():
         with open(os.path.join(HERE, name), "w") as out:
             out.write(text)
