@@ -1486,12 +1486,36 @@ def contexts(key, draw):
     return svg("\n".join(out), 1920, 900)
 
 
+def gaps_10_mono(theme="light"):
+    # One ink: black on light, white on dark. Only dot size separates the
+    # core from the field.
+    ink = "#111111" if theme == "light" else WHITE
+    return gaps_10(theme).replace(GOLD, ink).replace(INK[theme], ink)
+
+
+def mono(document):
+    """Recolor a whole mockup to black, white and grays."""
+    swaps = {
+        BLUE: "#111111", GOLD: "#8A8A8A", "#0A1E55": "#000000", "#C9D3E6": "#CFCFCF",
+        "#EEF1F5": "#F1F1F1", "#F3F5F9": "#F4F4F4", "#C5CCDA": "#CCCCCC",
+        "#D5DAE2": "#D9D9D9", "#DDE2EA": "#E0E0E0", "#E3E7EE": "#E6E6E6",
+        "#B9C0CC": "#BFBFBF", GREY: "#666666",
+    }
+    for old, new in swaps.items():
+        document = document.replace(old, new)
+    return document
+
+
+def write_mark(key, draw):
+    for theme, suffix in (("light", ""), ("dark", "-dark")):
+        with open(os.path.join(HERE, f"{key}{suffix}.svg"), "w") as out:
+            out.write(svg(draw(theme), 512, 512, "0 0 200 200"))
+
+
 def main():
     for key, (_, _, draw) in {**CONCEPTS, **ROUND_TWO, **ROUND_THREE, **ROUND_FOUR, **ROUND_FIVE, **ROUND_SIX, **ROUND_SEVEN, **ROUND_EIGHT, **ROUND_NINE, **ROUND_TEN, **ROUND_ELEVEN}.items():
-        for theme, suffix in (("light", ""), ("dark", "-dark")):
-            path = os.path.join(HERE, f"{key}{suffix}.svg")
-            with open(path, "w") as out:
-                out.write(svg(draw(theme), 512, 512, "0 0 200 200"))
+        write_mark(key, draw)
+    write_mark("gaps-10-mono", gaps_10_mono)
     first = ("original", ("0 · First sketch", "Dot size grows toward the center.", original))
     sheets = {
         "sheet.svg": sheet(
@@ -1605,6 +1629,7 @@ def main():
             "is the floor.",
         ],
     )
+    sheets["contexts-gaps-10-mono.svg"] = mono(contexts("gaps-10-mono", gaps_10_mono))
     sheets["contexts-gaps-10.svg"] = contexts("gaps-10", gaps_10)
     sheets["contexts-core-gaps.svg"] = contexts("core-gaps", core_gaps)
     for name, text in sheets.items():

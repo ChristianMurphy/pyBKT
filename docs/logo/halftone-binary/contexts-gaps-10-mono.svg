@@ -1,0 +1,471 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="900" viewBox="0 0 1920 900">
+<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#111111" flood-opacity="0.14"/></filter></defs>
+<rect width="1920" height="900" fill="#F1F1F1"/>
+<text x="50" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111" text-anchor="start">Paper</text>
+<text x="610" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111" text-anchor="start">Slide deck</text>
+<text x="1250" y="70" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#111111" text-anchor="start">Website</text>
+<rect x="50" y="100" width="500" height="700" fill="#FFFFFF" filter="url(#shadow)"/>
+<svg x="255" y="140" width="90" height="90" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#111111"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#111111"/></svg>
+<text x="300" y="276" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#111" text-anchor="middle">pyBKT: An Accessible Python Library</text>
+<text x="300" y="304" font-family="Georgia, 'Times New Roman', serif" font-size="21" font-weight="700" fill="#111" text-anchor="middle">of Bayesian Knowledge Tracing Models</text>
+<text x="300" y="340" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-weight="400" fill="#444" text-anchor="middle">First Author, Second Author, Third Author</text>
+<text x="300" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="12" font-weight="400" fill="#666" text-anchor="middle">University of California, Berkeley</text>
+<text x="100" y="410" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#111" text-anchor="start">ABSTRACT</text>
+<rect x="100" y="424" width="180" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="437" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="450" width="172" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="463" width="186" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="476" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="489" width="160" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="502" width="184" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="515" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="528" width="120" height="5" rx="2.5" fill="#D9D9D9"/>
+<text x="100" y="566" font-family="Georgia, 'Times New Roman', serif" font-size="11" font-weight="700" fill="#111" text-anchor="start">1. INTRODUCTION</text>
+<rect x="100" y="580" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="593" width="176" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="606" width="188" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="619" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="632" width="168" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="645" width="182" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="658" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="671" width="174" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="684" width="186" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="697" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="710" width="150" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="723" width="180" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="736" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="100" y="749" width="100" height="5" rx="2.5" fill="#D9D9D9"/>
+<rect x="310" y="424" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="437" width="182" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="450" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="463" width="170" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="476" width="186" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="489" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="502" width="178" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="515" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="528" width="184" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="541" width="164" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="554" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="567" width="188" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="580" width="172" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="593" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="606" width="180" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="619" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="632" width="166" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="645" width="186" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="658" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="671" width="176" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="684" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="697" width="184" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="710" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="723" width="170" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="736" width="188" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="749" width="190" height="5" rx="2.5" fill="#D9D9D9"/><rect x="310" y="762" width="140" height="5" rx="2.5" fill="#D9D9D9"/>
+<rect x="610" y="100" width="580" height="326" fill="#111111" filter="url(#shadow)"/>
+<svg x="650" y="168" width="190" height="190" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#FFFFFF"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#FFFFFF"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#FFFFFF"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#FFFFFF"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#FFFFFF"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#FFFFFF"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#FFFFFF"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#FFFFFF"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#FFFFFF"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#FFFFFF"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#FFFFFF"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#FFFFFF"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#FFFFFF"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#FFFFFF"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#FFFFFF"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#FFFFFF"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#FFFFFF"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#FFFFFF"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#FFFFFF"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#FFFFFF"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#FFFFFF"/></svg>
+<text x="870" y="256" font-family="Inter, Helvetica, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFFFFF" text-anchor="start">pyBKT</text>
+<text x="872" y="292" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#CFCFCF" text-anchor="start">Bayesian Knowledge Tracing in Python</text>
+<rect x="610" y="474" width="580" height="326" fill="#FFFFFF" filter="url(#shadow)"/>
+<text x="650" y="530" font-family="Inter, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#111111" text-anchor="start">Fitting a model</text>
+<rect x="650" y="556" width="290" height="150" rx="8" fill="#F4F4F4"/>
+<rect x="670" y="578" width="150" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="595" width="220" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="612" width="190" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="629" width="120" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="646" width="240" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="663" width="170" height="7" rx="2.5" fill="#CCCCCC"/><rect x="670" y="680" width="200" height="7" rx="2.5" fill="#CCCCCC"/>
+<rect x="970" y="556" width="180" height="150" rx="8" fill="#F4F4F4"/>
+<path d="M990 686 H1040 V600 H1130" fill="none" stroke="#8A8A8A" stroke-width="6"/>
+<rect x="610" y="752" width="580" height="48" fill="#F4F4F4"/>
+<svg x="646" y="760" width="32" height="32" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#111111"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#111111"/></svg>
+<text x="686" y="782" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#111111" text-anchor="start">pyBKT</text>
+<text x="1150" y="782" font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#666666" text-anchor="end">7</text>
+<rect x="1250" y="100" width="620" height="700" rx="10" fill="#FFFFFF" filter="url(#shadow)"/>
+<path d="M1250 146 V110 A10 10 0 0 1 1260 100 H1860 A10 10 0 0 1 1870 110 V146 Z" fill="#E0E0E0"/>
+<circle cx="1272" cy="123" r="5.5" fill="#BFBFBF"/><circle cx="1290" cy="123" r="5.5" fill="#BFBFBF"/><circle cx="1308" cy="123" r="5.5" fill="#BFBFBF"/>
+<path d="M1330 146 V116 A8 8 0 0 1 1338 108 H1492 A8 8 0 0 1 1500 116 V146 Z" fill="#FFFFFF"/>
+<svg x="1342" y="119" width="16" height="16" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#111111"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#111111"/></svg>
+<text x="1366" y="132" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#333" text-anchor="start">pyBKT documentation</text>
+<rect x="1250" y="146" width="620" height="56" fill="#FFFFFF"/>
+<rect x="1250" y="201" width="620" height="1" fill="#E6E6E6"/>
+<svg x="1276" y="158" width="32" height="32" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#111111"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#111111"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#111111"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#111111"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#111111"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#111111"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#111111"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#111111"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#111111"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#111111"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#111111"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#111111"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#111111"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#111111"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#111111"/></svg>
+<text x="1316" y="181" font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#111111" text-anchor="start">pyBKT</text>
+<text x="1640" y="180" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Docs</text>
+<text x="1700" y="180" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#666666" text-anchor="start">Examples</text>
+<text x="1790" y="180" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#666666" text-anchor="start">GitHub</text>
+<rect x="1250" y="202" width="620" height="330" fill="#111111"/>
+<svg x="1480" y="226" width="160" height="160" viewBox="0 0 200 200"><circle cx="57.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="108.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="125.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="32" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="49" r="4.2" fill="#FFFFFF"/>
+<circle cx="108.5" cy="49" r="4.2" fill="#FFFFFF"/>
+<circle cx="125.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="159.5" cy="49" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="66" r="3.6" fill="#FFFFFF"/>
+<circle cx="74.5" cy="66" r="6.0" fill="#FFFFFF"/>
+<circle cx="91.5" cy="66" r="7.6" fill="#FFFFFF"/>
+<circle cx="108.5" cy="66" r="7.6" fill="#FFFFFF"/>
+<circle cx="125.5" cy="66" r="6.0" fill="#FFFFFF"/>
+<circle cx="142.5" cy="66" r="3.6" fill="#FFFFFF"/>
+<circle cx="159.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="66" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="83" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="83" r="5.4" fill="#FFFFFF"/>
+<circle cx="74.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="83" r="7.7" fill="#FFFFFF"/>
+<circle cx="142.5" cy="83" r="5.4" fill="#FFFFFF"/>
+<circle cx="176.5" cy="83" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="100" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="100" r="6.0" fill="#FFFFFF"/>
+<circle cx="74.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="91.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="100" r="7.7" fill="#FFFFFF"/>
+<circle cx="176.5" cy="100" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="117" r="5.4" fill="#FFFFFF"/>
+<circle cx="74.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="108.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="125.5" cy="117" r="7.7" fill="#FFFFFF"/>
+<circle cx="159.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="117" r="2.5" fill="#FFFFFF"/>
+<circle cx="23.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="134" r="3.6" fill="#FFFFFF"/>
+<circle cx="74.5" cy="134" r="6.0" fill="#FFFFFF"/>
+<circle cx="91.5" cy="134" r="7.6" fill="#FFFFFF"/>
+<circle cx="108.5" cy="134" r="7.6" fill="#FFFFFF"/>
+<circle cx="125.5" cy="134" r="6.0" fill="#FFFFFF"/>
+<circle cx="142.5" cy="134" r="3.6" fill="#FFFFFF"/>
+<circle cx="159.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="176.5" cy="134" r="2.5" fill="#FFFFFF"/>
+<circle cx="40.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="151" r="4.2" fill="#FFFFFF"/>
+<circle cx="108.5" cy="151" r="4.2" fill="#FFFFFF"/>
+<circle cx="125.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="159.5" cy="151" r="2.5" fill="#FFFFFF"/>
+<circle cx="57.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="74.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="91.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="108.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="125.5" cy="168" r="2.5" fill="#FFFFFF"/>
+<circle cx="142.5" cy="168" r="2.5" fill="#FFFFFF"/></svg>
+<text x="1560" y="430" font-family="Inter, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle">Knowledge tracing in Python</text>
+<rect x="1470" y="456" width="180" height="40" rx="6" fill="#000000"/>
+<text x="1560" y="481" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="500" fill="#8A8A8A" text-anchor="middle">pip install pyBKT</text>
+<rect x="1280" y="560" width="170" height="120" rx="8" fill="#F4F4F4"/>
+<rect x="1298" y="584" width="90" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1298" y="601" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1298" y="618" width="120" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1298" y="635" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1298" y="652" width="80" height="7" rx="2.5" fill="#CCCCCC"/>
+<rect x="1470" y="560" width="170" height="120" rx="8" fill="#F4F4F4"/>
+<rect x="1488" y="584" width="90" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1488" y="601" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1488" y="618" width="120" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1488" y="635" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1488" y="652" width="80" height="7" rx="2.5" fill="#CCCCCC"/>
+<rect x="1660" y="560" width="170" height="120" rx="8" fill="#F4F4F4"/>
+<rect x="1678" y="584" width="90" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1678" y="601" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1678" y="618" width="120" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1678" y="635" width="134" height="7" rx="2.5" fill="#CCCCCC"/><rect x="1678" y="652" width="80" height="7" rx="2.5" fill="#CCCCCC"/>
+<rect x="1280" y="712" width="560" height="7" rx="2.5" fill="#E6E6E6"/><rect x="1280" y="729" width="520" height="7" rx="2.5" fill="#E6E6E6"/><rect x="1280" y="746" width="560" height="7" rx="2.5" fill="#E6E6E6"/><rect x="1280" y="763" width="380" height="7" rx="2.5" fill="#E6E6E6"/>
+</svg>
