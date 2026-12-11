@@ -34,11 +34,8 @@ VARIANTS = {
 # numbered 1 to 3 down the left and 4 to 6 down the right.
 BRAILLE = {"b": "12", "k": "13", "t": "2345"}
 
-# Grids. "full" is the logo. "small" is the cut for 32px and below.
-GRIDS = {
-    "full": dict(cols=10, rows=9, pitch=17, core=56, radius=84),
-    "small": dict(cols=8, rows=7, pitch=22, core=70, radius=88),
-}
+# The full logo's grid.
+FULL = dict(cols=10, rows=9, pitch=17, core=56, radius=84)
 
 
 def mark(field, core_color, cols, rows, pitch, core, radius):
@@ -68,6 +65,35 @@ def mark(field, core_color, cols, rows, pitch, core, radius):
                 out.append(f'<circle cx="{x:g}" cy="{y:g}" r="{r:.1f}" fill="{core_color}"/>')
             else:
                 out.append(f'<circle cx="{x:g}" cy="{y:g}" r="{smallest:.1f}" fill="{field}"/>')
+    return "\n".join(out)
+
+
+def small_mark(field, core_color):
+    """The cut for 32px and below, in a 200x200 box.
+
+    Eight dots across, the fewest that fit three braille cells, and drawn
+    edge to edge. There is no size gradient: the top and bottom rows are
+    field dots, everything between is a full-size core dot, and the same
+    eight braille dots are left out.
+    """
+    cols, rows, pitch = 8, 7, 24
+    holes = set()
+    for i, letter in enumerate("bkt"):
+        for number in BRAILLE[letter]:
+            n = int(number) - 1
+            holes.add((2 + n % 3, i * 3 + n // 3))
+    out = []
+    for row in range(rows):
+        for col in range(cols):
+            x = 100 + (col - (cols - 1) / 2) * pitch
+            y = 100 + (row - (rows - 1) / 2) * pitch
+            if math.hypot(x - 100, y - 100) > 100 or (row, col) in holes:
+                continue
+            edge = row in (0, rows - 1)
+            out.append(
+                f'<circle cx="{x:g}" cy="{y:g}" r="{8.6 if edge else 10.6}" '
+                f'fill="{field if edge else core_color}"/>'
+            )
     return "\n".join(out)
 
 
@@ -114,7 +140,7 @@ def svg(body, width, height, title="pyBKT"):
 def horizontal(field, core_color, text):
     # Mark on the left, wordmark centered on it vertically.
     scale = 0.84
-    body = mark(field, core_color, **GRIDS["full"]) + "\n"
+    body = mark(field, core_color, **FULL) + "\n"
     body += wordmark(196, 100 + CAP_HEIGHT * scale / 2, scale, text)
     return svg(body, 490, 200)
 
@@ -122,7 +148,7 @@ def horizontal(field, core_color, text):
 def stacked(field, core_color, text):
     # Mark on top, wordmark centered below.
     scale = 0.62
-    body = moved(mark(field, core_color, **GRIDS["full"]), 20, 0, 1) + "\n"
+    body = moved(mark(field, core_color, **FULL), 20, 0, 1) + "\n"
     body += wordmark(120 - WORDMARK_WIDTH * scale / 2, 232, scale, text)
     return svg(body, 240, 262)
 
@@ -130,13 +156,13 @@ def stacked(field, core_color, text):
 def avatar():
     # Square tile for GitHub, PyPI and app icons: the dark mark on Berkeley Blue.
     body = f'<rect width="400" height="400" fill="{BLUE}"/>\n'
-    body += moved(mark(PAPER, GOLD, **GRIDS["full"]), 10, 10, 1.9)
+    body += moved(mark(PAPER, GOLD, **FULL), 10, 10, 1.9)
     return svg(body, 400, 400)
 
 
 def favicon():
     # The small cut. It switches to the dark colors when the browser is dark.
-    light = mark("currentColor", GOLD, **GRIDS["small"])
+    light = small_mark("currentColor", GOLD)
     style = (
         f"<style>svg{{color:{BLUE}}}"
         f"@media (prefers-color-scheme:dark){{svg{{color:{PAPER}}}}}</style>"
@@ -147,7 +173,7 @@ def favicon():
 def social_preview():
     # 1280x640 card for the GitHub repository's social preview.
     body = f'<rect width="1280" height="640" fill="{BLUE}"/>\n'
-    body += moved(mark(PAPER, GOLD, **GRIDS["full"]), 130, 130, 1.9) + "\n"
+    body += moved(mark(PAPER, GOLD, **FULL), 130, 130, 1.9) + "\n"
     body += wordmark(560, 345, 1.9, COLORS["white"])
     body += (
         '\n<text x="566" y="446" font-family="Inter, Helvetica, Arial, sans-serif" '
@@ -224,10 +250,8 @@ def main():
         "tokens.json": json.dumps({"color": COLORS}, indent=2) + "\n",
     }
     for suffix, (field, core_color, text) in VARIANTS.items():
-        files[f"pybkt-mark{suffix}.svg"] = svg(mark(field, core_color, **GRIDS["full"]), 200, 200)
-        files[f"pybkt-mark-small{suffix}.svg"] = svg(
-            mark(field, core_color, **GRIDS["small"]), 200, 200
-        )
+        files[f"pybkt-mark{suffix}.svg"] = svg(mark(field, core_color, **FULL), 200, 200)
+        files[f"pybkt-mark-small{suffix}.svg"] = svg(small_mark(field, core_color), 200, 200)
         files[f"pybkt-logo-horizontal{suffix}.svg"] = horizontal(field, core_color, text)
         files[f"pybkt-logo-stacked{suffix}.svg"] = stacked(field, core_color, text)
     files["overview.svg"] = overview(files)

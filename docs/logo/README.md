@@ -33,7 +33,7 @@ Each form comes in four variants. No suffix is for white and light backgrounds, 
 
 PNG exports of all of these are in [`png/`](png), with transparent backgrounds where the SVG has one.
 
-The small mark is a separate drawing, not a scaled-down copy. It has 8 dots across where the full mark has 10, so the dots and holes stay visible at small sizes.
+The small mark is a separate drawing, not a scaled-down copy. It has 8 dots across where the full mark has 10, fills its box edge to edge and drops the size gradient: blue dots on the top and bottom rows, full-size gold dots between, and the same eight dots left out.
 
 ## Palette
 
@@ -50,7 +50,7 @@ The same values are in [`tokens.css`](tokens.css) as CSS custom properties and i
 ## Using it
 
 - **Backgrounds.** Use the default variant on white or light backgrounds and `-dark` on Berkeley Blue or dark ones. On photos or other colors, use `-black` or `-white`.
-- **Clear space.** Keep a margin of one dot spacing (a tenth of the mark's width) clear around the logo. The SVG files already include it.
+- **Clear space.** Keep a margin of one dot spacing (a tenth of the mark's width) clear around the logo. The mark and logo SVG files already include it; the small mark does not, so it can fill a favicon.
 - **Minimum size.** Use the full mark at 48px or larger and the small mark below that, down to 16px.
 - **Color.** Do not recolor the dots or swap blue and gold. Where color is not available, use the single-ink versions.
 - **Shape.** Do not stretch, rotate, outline or add effects. Do not fill in the missing dots: they are the name.
